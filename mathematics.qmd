@@ -1,5 +1,5 @@
 ---
-title: "Mathematics"
+title: "My research accomplishments"
 sidebar: false
 bibliography: references.bib
 link-citations: true
@@ -203,7 +203,11 @@ B*{1/2}
 \newcommand{\pr}{\operatorname{pr}}
 :::
 
-## My research accomplishments
+::: {.callout-note title="The Weinstein conjecture in dimension five"}
+Read the [explanatory page](four-edges-and-the-least-reeb-period.qmd) or download the [manuscript (PDF, 21 December 2026)](a-four-edge-reduction-of-the-weinstein-conjecture-for-strongly-fillable-contact-five-manifolds.pdf).
+:::
+
+<!-- ## My research accomplishments -->
 
 In 1994, Kontsevich and Manin stated the Gromov--Witten axioms. At the time, it was not possible for them to give a complete proof; the field of Gromov--Witten theory was not yet mature, and it would take years for a mathematically rigorous definition of a Gromov--Witten invariant to develop. In 2017, _polyfold theory_, as developed by Hofer, Wysocki, and Zehnder, was successful in giving a well-defined Gromov--Witten invariant for general symplectic manifolds.
 
@@ -485,7 +489,7 @@ For example, Ruan described the Gromov--Witten invariants as a finite sum, count
 However, such definitions have previously been restricted to genus zero Gromov--Witten invariants in semipositive symplectic manifolds.
 Observe that in the genus $0$ case the Grothendieck--Knudsen spaces $\dmlog_{0,k}$ are finite-dimensional manifolds.
 In contrast, if genus $g >0$ the general Deligne--Mumford spaces $\dmlog_{g,k}$ are orbifolds.
-Therefore, in the genus $0$ case extant methods---such as representing a homology class as a pseudocycle in a manifold \cite{zinger2008pseudocycles} or, indeed, the Steenrod problem for manifolds---were sufficient to interpret the Gromov--Witten invariants as an intersection number.
+Therefore, in the genus $0$ case extant methods---such as representing a homology class as a pseudocycle in a manifold [@Z] or, indeed, the Steenrod problem for manifolds---were sufficient to interpret the Gromov--Witten invariants as an intersection number.
 
 Using the Steenrod problem for orbifolds, I was able to prove that the polyfold Gromov--Witten invariants may equivalently be defined as an intersection number.
 Let $\cS_{A,g,k}(p)$ be a perturbed Gromov--Witten moduli space, and let $\cX_1\times \cdots \times \cX_k \times \cB$ be a representing suborbifold of $M^k \times \dmlog_{g,k}$.

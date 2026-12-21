@@ -1,0 +1,439 @@
+---
+title: "Model Training Comparison Results"
+format: dashboard
+---
+
+```{python}
+import plotly.express as px
+import pandas as pd
+import pickle
+```
+
+# Encoder and Weights
+
+```{python}
+path = 'encoder_weight_results.pkl'
+with open(path, 'rb') as file:
+    encoder_weight_results = pickle.load(file)
+encoder_weight_df = []
+for model_name, results in encoder_weight_results.items():
+    df = pd.DataFrame(
+        {
+            "Epoch": list(range(len(results["train_losses"]))),
+            "Training Loss": results["train_losses"],
+            "Validation Loss": results["val_losses"],
+            "Training Dice": results["train_dices"],
+            "Validation Dice": results["val_dices"],
+            "Training Focals": results["train_focals"],
+            "Validation Focals": results["val_focals"],
+            "Training Binary Cross Entropy": results["train_bce"],
+            "Validation Binary Cross Entropy": results["val_bce"],
+            "Training Accuracies": results["train_accuracies"],
+            "Validation Accuracies": results["val_accuracies"],
+            "Training F1 Scores": results["train_f1_scores"],
+            "Validation F1 Scores": results["val_f1_scores"],
+        }
+    )
+    df = df.iloc[::4]
+    df["Model"] = model_name
+    encoder_weight_df.append(df)
+
+encoder_weight_df = pd.concat(encoder_weight_df)
+```
+
+## Row
+
+```{python}
+px.line(
+    encoder_weight_df,
+    x="Epoch",
+    y=["Training Loss", "Validation Loss"],
+    color="Model",
+    title="Encoder / Weight - Loss",
+)
+```
+
+```{python}
+px.line(
+    encoder_weight_df,
+    x="Epoch",
+    y=["Training Dice", "Validation Dice"],
+    color="Model",
+    title="Encoder / Weight - Dice Score",
+)
+```
+
+## Row
+
+```{python}
+px.line(
+    encoder_weight_df,
+    x="Epoch",
+    y=["Training Focals", "Validation Focals"],
+    color="Model",
+    title="Encoder / Weight - Focals",
+)
+```
+
+```{python}
+px.line(
+    encoder_weight_df,
+    x="Epoch",
+    y=["Training Binary Cross Entropy", "Validation Binary Cross Entropy"],
+    color="Model",
+    title="Encoder / Weight - Binary Cross Entropy",
+)
+```
+
+## Row
+
+```{python}
+px.line(
+    encoder_weight_df,
+    x="Epoch",
+    y=["Training Accuracies", "Validation Accuracies"],
+    color="Model",
+    title="Encoder / Weight - Accuracies",
+)
+```
+
+```{python}
+px.line(
+    encoder_weight_df,
+    x="Epoch",
+    y=["Training F1 Scores", "Validation F1 Scores"],
+    color="Model",
+    title="Encoder / Weight - F1 Scores",
+)
+```
+
+# Model Architecture
+
+```{python}
+path = 'model_architecture_results.pkl'
+with open(path, 'rb') as file:
+    model_architecture_results = pickle.load(file)
+model_architecture_df = []
+for architecture, results in model_architecture_results.items():
+    df = pd.DataFrame(
+        {
+            "Epoch": list(range(len(results["train_losses"]))),
+            "Training Loss": results["train_losses"],
+            "Validation Loss": results["val_losses"],
+            "Training Dice": results["train_dices"],
+            "Validation Dice": results["val_dices"],
+            "Training Focals": results["train_focals"],
+            "Validation Focals": results["val_focals"],
+            "Training Binary Cross Entropy": results["train_bce"],
+            "Validation Binary Cross Entropy": results["val_bce"],
+            "Training Accuracies": results["train_accuracies"],
+            "Validation Accuracies": results["val_accuracies"],
+            "Training F1 Scores": results["train_f1_scores"],
+            "Validation F1 Scores": results["val_f1_scores"],
+        }
+    )
+    df = df.iloc[::4]
+    df["Model Architecture"] = architecture
+    model_architecture_df.append(df)
+
+model_architecture_df = pd.concat(model_architecture_df)
+```
+
+## Row
+
+```{python}
+px.line(
+    model_architecture_df,
+    x="Epoch",
+    y=["Training Loss", "Validation Loss"],
+    color="Model Architecture",
+    title="Model Architectures - Loss",
+)
+```
+
+```{python}
+px.line(
+    model_architecture_df,
+    x="Epoch",
+    y=["Training Dice", "Validation Dice"],
+    color="Model Architecture",
+    title="Model Architectures - Dice Score",
+)
+```
+
+## Row
+
+```{python}
+px.line(
+    model_architecture_df,
+    x="Epoch",
+    y=["Training Focals", "Validation Focals"],
+    color="Model Architecture",
+    title="Model Architectures - Focals",
+)
+```
+
+```{python}
+px.line(
+    model_architecture_df,
+    x="Epoch",
+    y=["Training Binary Cross Entropy", "Validation Binary Cross Entropy"],
+    color="Model Architecture",
+    title="Model Architectures - Binary Cross Entropy",
+)
+```
+
+## Row
+
+```{python}
+px.line(
+    model_architecture_df,
+    x="Epoch",
+    y=["Training Accuracies", "Validation Accuracies"],
+    color="Model Architecture",
+    title="Model Architectures - Accuracies",
+)
+```
+
+```{python}
+px.line(
+    model_architecture_df,
+    x="Epoch",
+    y=["Training F1 Scores", "Validation F1 Scores"],
+    color="Model Architecture",
+    title="Model Architectures - F1 Scores",
+)
+```
+
+# Optimizers
+
+```{python}
+path = 'optimizer_results.pkl'
+with open(path, 'rb') as file:
+    optimizer_results = pickle.load(file)
+optimizer_df = []
+for optimizer, results in optimizer_results.items():
+    df = pd.DataFrame(
+        {
+            "Epoch": list(range(len(results["train_losses"]))),
+            "Training Loss": results["train_losses"],
+            "Validation Loss": results["val_losses"],
+            "Training Dice": results["train_dices"],
+            "Validation Dice": results["val_dices"],
+            "Training Focals": results["train_focals"],
+            "Validation Focals": results["val_focals"],
+            "Training Binary Cross Entropy": results["train_bce"],
+            "Validation Binary Cross Entropy": results["val_bce"],
+            "Training Accuracies": results["train_accuracies"],
+            "Validation Accuracies": results["val_accuracies"],
+            "Training F1 Scores": results["train_f1_scores"],
+            "Validation F1 Scores": results["val_f1_scores"],
+        }
+    )
+    df = df.iloc[::4]
+    df["Optimizer"] = optimizer
+    optimizer_df.append(df)
+
+optimizer_df = pd.concat(optimizer_df)
+```
+
+## Row
+
+```{python}
+px.line(
+    optimizer_df,
+    x="Epoch",
+    y=["Training Loss", "Validation Loss"],
+    color="Optimizer",
+    title="Optimizers - Loss",
+)
+```
+
+```{python}
+px.line(
+    optimizer_df,
+    x="Epoch",
+    y=["Training Dice", "Validation Dice"],
+    color="Optimizer",
+    title="Optimizers - Dice Score",
+)
+```
+
+## Row
+
+```{python}
+px.line(
+    optimizer_df,
+    x="Epoch",
+    y=["Training Focals", "Validation Focals"],
+    color="Optimizer",
+    title="Optimizers - Focals",
+)
+```
+
+```{python}
+px.line(
+    optimizer_df,
+    x="Epoch",
+    y=["Training Binary Cross Entropy", "Validation Binary Cross Entropy"],
+    color="Optimizer",
+    title="Optimizers - Binary Cross Entropy",
+)
+```
+
+## Row
+
+```{python}
+px.line(
+    optimizer_df,
+    x="Epoch",
+    y=["Training Accuracies", "Validation Accuracies"],
+    color="Optimizer",
+    title="Optimizers - Accuracies",
+)
+```
+
+```{python}
+px.line(
+    optimizer_df,
+    x="Epoch",
+    y=["Training F1 Scores", "Validation F1 Scores"],
+    color="Optimizer",
+    title="Optimizers - F1 Scores",
+)
+```
+
+# Loss Functions
+
+```{python}
+path = 'loss_results.pkl'
+with open(path, 'rb') as file:
+    loss_results = pickle.load(file)
+loss_df = []
+for loss, results in loss_results.items():
+    df = pd.DataFrame(
+        {
+            "Epoch": list(range(len(results["train_losses"]))),
+            "Training Loss": results["train_losses"],
+            "Validation Loss": results["val_losses"],
+            "Training Dice": results["train_dices"],
+            "Validation Dice": results["val_dices"],
+            "Training Focals": results["train_focals"],
+            "Validation Focals": results["val_focals"],
+            "Training Binary Cross Entropy": results["train_bce"],
+            "Validation Binary Cross Entropy": results["val_bce"],
+            "Training Accuracies": results["train_accuracies"],
+            "Validation Accuracies": results["val_accuracies"],
+            "Training F1 Scores": results["train_f1_scores"],
+            "Validation F1 Scores": results["val_f1_scores"],
+        }
+    )
+    df = df.iloc[::4]
+    df["Loss Function"] = loss
+    loss_df.append(df)
+
+loss_df = pd.concat(loss_df)
+```
+
+## Row
+
+```{python}
+px.line(
+    loss_df,
+    x="Epoch",
+    y=["Training Dice", "Validation Dice"],
+    color="Loss Function",
+    title="Loss Functions - Dice Score",
+)
+```
+
+```{python}
+px.line(
+    loss_df,
+    x="Epoch",
+    y=["Training Focals", "Validation Focals"],
+    color="Loss Function",
+    title="Loss Functions - Focals",
+)
+```
+
+```{python}
+px.line(
+    loss_df,
+    x="Epoch",
+    y=["Training Binary Cross Entropy", "Validation Binary Cross Entropy"],
+    color="Loss Function",
+    title="Loss Functions - Binary Cross Entropy",
+)
+```
+
+## Row
+
+```{python}
+px.line(
+    loss_df,
+    x="Epoch",
+    y=["Training Accuracies", "Validation Accuracies"],
+    color="Loss Function",
+    title="Loss Functions - Accuracies",
+)
+```
+
+```{python}
+px.line(
+    loss_df,
+    x="Epoch",
+    y=["Training F1 Scores", "Validation F1 Scores"],
+    color="Loss Function",
+    title="Loss Functions - F1 Scores",
+)
+```
+
+# Conclusions
+
+**Model Encoder and Weights**
+
+I tested the model encoder and encoder weight pairs with the following fixed choices: Architecture: Unet, Optimizer: Adam, LR: 1e-4, Loss Function: Dice Loss
+
+From inspection, the best performing model encoder / weights pairs were:
+
+- senet154 / imagenet - good results initially but surpassed with further training by other encoder/weight pairs
+- efficientnet-b7 / advprop - a slower initial curve than the pair efficientnet-b7 / imagenet, but surpassed with enough epochs. Performed worse initially for accuracy and F1 scores.
+- timm_efficientnet-b8 / advprop - some of the best results but with a curve that slows, possible with further epochs would be surpassed by efficientnet-b7 / advprop
+- mit_b5 - performed well across the board, but surpassed at later epochs. Of particular note, the training and validation scores stayed consistently close.
+
+Further observe:
+
+- resnet34 / imagenet, resnet152 / imagenet, resnest101_32x8d / imagenet - The validation scores for multiple metrics decreases with further epochs, suggestive of overfitting
+
+The two best performers appeared to be timm_ifficientnet-b8 / advprop and mit_b5 / imagenet. From the first pass, mit_b5 was the most consistent baseline, so I will use that to test the other model choices and perhaps revisit after further testing.
+
+**Model Architecture**
+
+I tested the model architecture with the following fixed choices: Model encoder / weights: mit_b5 / imagenet, Optimizer: Adam, LR: 1e-4, Loss Function: Dice Loss
+
+I observe:
+
+- The best performers were FPN (although a bit noisy), UPerNet, Segformer
+- DeepLabV3 outperformed DeepLabV3Plus slightly.
+
+Overall best appears to be UPerNet. In particular, for the given choices the curves were generally smoother with less variance.
+
+**Optimizers**
+
+I tested the optimizers with the following fixed choices: Model Architecture: UPerNet, Model encoder / weights: mit_b5 / imagenet, LR: 1e-4, Loss Function: Dice Loss
+
+Observe:
+
+- Adadelta, ASGD, SGD - the validation curves showed minimal improvement and were noisy. I would suspect further hyperparameter tweaks would be necessary for these optimizers.
+- Adam, AdamW - Quite comparable curves and performance, with the edge to Adam.
+
+The best optimizers appeared to be Adam and Rprop.
+
+**Loss Function**
+
+I tested the model architecture with the following fixed choices: Model encoder / weights: mit_b5 / imagenet, Model Architecture: UPerNet, Optimizer: Adam, LR: 1e-4, Loss Function: Dice Loss
+
+The loss functions generally yielded similar results, without much differentiaton. This may in part be due to the fact that the other optimizations have made it hard to distinguish differences at this scale.
+
+As it stands, I think that the combined loss function is a very reasonable choice, given that its successful usage in image segmentation tasks.

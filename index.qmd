@@ -8,7 +8,7 @@ about:
       text: Email
       href: mailto:volfenstein@gmail.com
     - text: CV
-      href: "CV - Wolfgang Schmaltz.pdf"
+      href: "Wolfgang Schmaltz - CV.pdf"
     - text: LinkedIn
       href: https://www.linkedin.com/in/wolfgang-schmaltz/
     - icon: github
@@ -17,8 +17,8 @@ about:
     - icon: infinity
       text: ORCID
       href: https://orcid.org/0000-0002-7589-7719
-    - text: Kaggle
-      href: https://www.kaggle.com/volfenstein
+    - text: Hugging Face
+      href: https://huggingface.co/volfenstein
 sidebar: false
 html-math-method:
   method: mathjax
@@ -26,19 +26,34 @@ html-math-method:
 
 ## About Me
 
-I wanted to understand the world.
-So in school I took every science class available to me: your standard biology and chemistry courses, and also classical mechanics, astronomy and astrophysics, and then later, electromagnetism, special and general relativity, and quantum mechanics.
+> "What I cannot create, I do not understand."^[from Richard Feynman's blackboard at the time of his death, February 1988]
 
-I came to realize that if you want to understand anything, underneath it all, all there is, is mathematics.
-So I became a mathematician, and studied and understood things no one else had ever understood before.
-With time and effort I gained the intuition to think rigorously about "polyfolds"---abstract infinite-dimensional spaces allowing for degenerative "bubbling" phenomena.
-Using the methods and techniques of polyfold theory, for nearly a decade, I worked on a complete and rigorous proof of the Gromov--Witten axioms.
-My research was ultimately successful in solving this problem completely and in full generality.
-Thanks in part to my own work, there are very few interesting and tractable problems that remain in my sphere of mathematical expertise.
+<!-- I am an academic mathematician seeking new challenges. -->
 
-My interest has turned towards the technologies of our modern age.
-To me, the best way to keep abreast of new technological developments which have the power and promise to change the world is to fully understand them myself.
-Although I gladly leave the world of mathematics behind, the fact remains---mathematics is underneath everything!
+<!-- I am also an expert on the mathematical foundations of modern LLMs. -->
+
+I am the world expert in the (extremely niche) intersection between polyfold theory and Gromov--Witten theory.
+Polyfolds are abstract infinite-dimensional spaces which allow for more general smooth translation actions as well as incorporating degenerative "bubbling" phenomena directly into their structures.
+Polyfold theory has made is possible to rigorously define smooth regularizations of Gromov--Witten moduli spaces.
+I worked for years on a proof of the Gromov–Witten axioms, a series of algebraic relations for the Gromov--Witten invariants of a symplectic manifold first conjectured in 1992.
+In 2019, my research was ultimately successful in solving this problem completely and in full generality.
+<!-- Thanks in part to my own work, there are few interesting and tractable problems that remain in my sphere of mathematical expertise. -->
+
+In 2026, with the use of AI tools, I developed a four-edge reduction of the Weinstein conjecture for strongly fillable contact five-manifolds.
+
+<!-- I wanted to understand the world. -->
+<!-- So in school I took every science class available to me: your standard biology and chemistry courses, and also classical mechanics, astronomy and astrophysics, and then later, electromagnetism, special and general relativity, and quantum mechanics. -->
+
+<!-- I came to realize that if you want to understand anything, underneath it all, all there is, is mathematics. -->
+<!-- So I became a mathematician, and studied and understood things no one else had ever understood before. -->
+<!-- With time and effort I gained the intuition to think rigorously about "polyfolds"---abstract infinite-dimensional spaces allowing for degenerative "bubbling" phenomena. -->
+<!-- Using the methods and techniques of polyfold theory, for nearly a decade, I worked on a complete and rigorous proof of the Gromov--Witten axioms. -->
+<!-- My research was ultimately successful in solving this problem completely and in full generality. -->
+<!-- Thanks in part to my own work, there are very few interesting and tractable problems that remain in my sphere of mathematical expertise. -->
+
+<!-- My interest has turned towards the technologies of our modern age. -->
+<!-- To me, the best way to keep abreast of new technological developments which have the power and promise to change the world is to fully understand them myself. -->
+<!-- Although I gladly leave the world of mathematics behind, the fact remains---mathematics is underneath everything! -->
 
 ## Education
 
@@ -61,6 +76,8 @@ Justus-Liebig University; Gießen, Germany \
 1 January 2018 - 29 February 2020
 
 ## Papers
+
+A Four-Edge Reduction of the Weinstein Conjecture for Strongly Fillable Contact Five-Manifolds (21 December 2026) — [Manuscript (PDF)](a-four-edge-reduction-of-the-weinstein-conjecture-for-strongly-fillable-contact-five-manifolds.pdf) · [Explained](four-edges-and-the-least-reeb-period.qmd)
 
 [Pseudocycle Gromov--Witten invariants are a strict subset of polyfold Gromov--Witten invariants](https://arxiv.org/abs/2308.14204)
 

@@ -1,0 +1,945 @@
+---
+title: "A Four-Edge Reduction of the Weinstein Conjecture for Strongly Fillable Contact Five-Manifolds"
+lang: en
+aliases:
+  - weinstein.html
+format:
+  html:
+    css: assets/weinstein.css
+    filters:
+      - filters/weinstein-html.lua
+  pdf:
+    documentclass: article
+    pdf-engine: pdflatex
+    block-headings: false
+    fontfamily: mathpazo
+    fontsize: 11pt
+    papersize: a4
+    geometry:
+      - left=29mm
+      - right=29mm
+      - top=27mm
+      - bottom=26mm
+      - headheight=23pt
+      - headsep=8mm
+      - footskip=13mm
+    number-sections: true
+    toc: false
+    colorlinks: true
+    linkcolor: ocean
+    urlcolor: ocean
+    include-in-header:
+      text: |
+        \usepackage[scaled=.96]{sourcesanspro}
+        \usepackage{tikz,caption,fancyhdr,titlesec}
+        \usetikzlibrary{arrows.meta,calc,positioning}
+        \definecolor{ink}{HTML}{172F46}
+        \definecolor{ocean}{HTML}{116868}
+        \definecolor{rust}{HTML}{AC4829}
+        \definecolor{slate}{HTML}{4A6170}
+        \definecolor{rulegray}{HTML}{C5D1D5}
+        \definecolor{ice}{HTML}{E8F3F1}
+        \definecolor{sand}{HTML}{FBEDE4}
+        \newcommand{\R}{\mathbb R}
+        \newcommand{\Z}{\mathbb Z}
+        \newcommand{\T}{\mathbb T}
+        \newcommand{\C}{\mathbb C}
+        \newcommand{\dd}{\mathrm d}
+        \DeclareMathOperator{\dist}{dist}
+        \setlength{\emergencystretch}{1.2em}
+        \setlength{\parskip}{4pt plus 1pt minus 1pt}
+        \setlength{\parindent}{0pt}
+        \linespread{1.07}
+        \raggedbottom
+        \pagestyle{fancy}
+        \fancyhf{}
+        \fancyhead[L]{\small\sffamily\color{slate}A four-edge reduction in dimension five}
+        \fancyhead[R]{\small\sffamily\color{ocean}Explained}
+        \fancyfoot[C]{\small\sffamily\color{slate}\thepage}
+        \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+        \fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{slate}\thepage}\renewcommand{\headrule}{}}
+        \makeatletter
+        \renewcommand{\maketitle}{%
+          \thispagestyle{opening}%
+          {\raggedright\noindent\color{ink}\fontsize{20}{24}\selectfont\bfseries
+           A Four-Edge Reduction of the\\
+           Weinstein Conjecture for Strongly Fillable\\
+           Contact Five-Manifolds\par}%
+          \vspace{8pt}{\color{rulegray}\hrule height .6pt}\vspace{10pt}}
+        \makeatother
+        \titleformat{\section}{\color{ink}\Large\bfseries}
+          {\sffamily\large\color{ocean}\thesection}{.65em}{}
+        \titlespacing*{\section}{0pt}{11pt}{6pt}
+        \titleformat{\subsection}{\large\bfseries\color{ink}}{}{0pt}{}
+        \titlespacing*{\subsection}{0pt}{8pt}{3pt}
+        \captionsetup{font={small},labelfont={sf,bf,color=ocean},labelsep=period,
+          hypcap=false,justification=raggedright,singlelinecheck=false,skip=5pt}
+        \tikzset{every picture/.style={font=\small,>=Latex,line cap=round,
+          line join=round},guide/.style={draw=slate!65,thin,densely dashed},
+          axis/.style={draw=slate,thin,->},flow/.style={draw=ocean,line width=1.15pt,->},
+          marktext/.style={font=\small\sffamily,text=slate},
+          accent/.style={draw=rust,line width=1.1pt}}
+        \newenvironment{diagram}{\par\addvspace{10pt}\noindent\begin{minipage}{\linewidth}\centering}
+          {\end{minipage}\par\addvspace{10pt}}
+        \newcommand{\figcap}[2]{\captionof{figure}{#2}\label{fig:#1}}
+---
+
+<!-- Render the printable explanation with `quarto render four-edges-and-the-least-reeb-period.qmd --to pdf`.
+     All ten figures are drawn in TikZ within this source.
+     Sources for the discovery account (paths from the repository root)
+     notes/strong-filling-diagonal-disk-energy.md (97d38384)
+     speculative/general/a-connected-set-of-returns-across-every-large-annulus.md (eeab663d)
+     speculative/general/closing-from-an-approximate-shift-on-four-edges.md (496b2453)
+     notes/four-edges-research-agenda.md (451d0f0c)
+     REVIEWS/four-edge-reduction-adversarial-review.md (0a70f211)
+     The source manuscript is the 21 December edition at 66396f03. -->
+
+**Abstract.** For a prescribed contact form on a strongly fillable
+five-manifold, we use pairs of points on the same Reeb trajectory to
+associate four Lagrangian faces to a rectangle of width $w$ and height
+$h$. When the rectangle embeds, the union of the faces has displacement
+energy $wh$. At fixed width the supremum of these energies, divided by
+$w$, is the least Reeb period. I explain the proof of this identity
+and how to obtain a period from an intersection at the displacement
+threshold.
+
+# Reeb orbits and the Weinstein conjecture {#what-counts-as-a-return}
+
+Let $Y$ be a closed connected five-manifold with a contact form $\alpha$,
+i.e., a one-form for which $\alpha\wedge(\dd\alpha)^2$ is nowhere zero.
+The **Reeb vector field** $R$ is determined by the equations
+$$
+ \alpha(R)=1,\qquad \dd\alpha(R,V)=0\quad\text{for every }V
+$$
+and we write $\phi^s$ for its flow. A point $y$ lies on a closed
+Reeb orbit if $\phi^T y=y$ for some $T>0$. We define the least
+Reeb period by
+$$
+ S_\alpha=\inf\{T>0\mid \phi^T y=y\text{ for some }y\in Y\},
+ \qquad \inf\varnothing=+\infty .
+$$
+Since $R$ is nowhere zero, a finite cover by flow boxes gives a positive
+lower bound on periods. If $S_\alpha$ is finite, it is therefore attained
+by compactness.
+
+> **The Weinstein conjecture in this setting.** If the contact
+> structure $\xi=\ker\alpha$ on $Y$ admits a strong symplectic filling,
+> then every positive contact form defining $\xi$ has a closed orbit.
+
+In dimension three the conjecture was proved by Taubes without a
+filling assumption. [Taubes's proof](https://arxiv.org/abs/math/0611007)
+
+In dimension five we fix the contact form $\alpha$ from the outset.
+Observe that replacing $\alpha$ by $f\alpha$ for $f>0$ preserves the
+contact structure $\xi$ and can change the Reeb trajectories. The
+period we seek is a period of the flow of the original form.
+
+We would like to obtain a closed orbit as a limit of approximate
+returns. This requires some care with the return times. The error
+$\dist(\phi^T y,y)$ tends to zero as $T$ tends to zero for every $y$,
+and recurrence can give errors tending to zero along times tending
+to infinity. To use compactness, we need return times in a fixed
+compact subinterval of $(0,\infty)$. The approach I consider here
+is to bound these times using pairs of points on a single trajectory.
+
+{{< pagebreak >}}
+
+# A period from two time labels {#two-travel-times-for-one-pair}
+
+Consider the family of ordered pairs $(y,\phi^s y)$ for $s\in[0,3]$.
+Suppose a motion of this family sends an input with time label $s$
+to an output $(u,v)$ which again belongs to the family. We then have
+$v=\phi^{s'}u$ for some $s'\in[0,3]$.
+
+Suppose that the motion also gives $v=\phi^{s+4}u$. Since both
+relations concern the same ordered pair, the flow law gives
+$\phi^{s+4-s'}v=v$. For instance, if $s=1$ and $s'=2$, we obtain
+a period of $3$.
+
+```{=latex}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[ice] (.65,2.52) rectangle (6.05,3.18);
+  \fill[sand] (7.85,2.52) rectangle (13.25,3.18);
+  \node[marktext,text=ocean] at (3.35,2.85) {time allowed by a return};
+  \node[marktext,text=rust] at (10.55,2.85) {time prescribed by the shift};
+  \draw[axis] (.45,2.27)--(13.85,2.27) node[right] {\(t\)};
+  \foreach \k in {0,...,7}{
+    \draw[slate] ({.65+1.8*\k},2.37)--++(0,-.20) node[below] {\(\k\)};}
+  \draw[guide] (4.25,1.72)--(4.25,1.39);
+  \draw[guide] (9.65,1.72)--(9.65,1.39);
+  \draw[flow] (.65,1.34)--(4.25,1.34);
+  \draw[accent,->] (4.25,1.34)--(9.65,1.34);
+  \foreach \x/\lab in {.65/u,4.25/v,9.65/v}{
+    \fill[ink] (\x,1.34) circle (2pt);
+    \node[below=2pt] at (\x,1.34) {\(\lab\)};}
+  \draw[<->,rust] (4.25,.42)--(9.65,.42)
+       node[midway,fill=white,inner sep=3pt] {\(T=5-2=3\)};
+\end{tikzpicture}
+\figcap{readings}{An input with \(s=1\) returns with \(s'=2\).
+Starting at \(u\), the flow reaches \(v\) at times \(2\) and \(5\).
+Their difference is a period of \(v\), possibly a multiple of its least period.}
+\end{diagram}
+```
+
+For a general interval $[c,c+h]$ choose a shift $d>h$. The same
+calculation gives
+$$
+ v=\phi^{s'}u=\phi^{s+d}u
+ \quad\Longrightarrow\quad
+ \phi^T v=v,\qquad T=d+s-s'\in[d-h,d+h].
+$$
+Observe that the bound is independent of the time origin $c$.
+The first entry $u$ can be far from the original point $y$. What
+matters is that the two times relate the same pair $(u,v)$.
+If we have $\phi^{t_1}u_1=v$ and $\phi^{t_2}u_2=v$ for different
+starting points, the flow law gives a relation between $u_1$ and $u_2$.
+
+We may also allow an error in the relation imposed by the motion.
+Suppose $z=\phi^{s+d}u$ is close to $v$ and the return still gives
+$v=\phi^{s'}u$. For any Riemannian metric we have
+$$
+  \dist(z,v)=\dist(\phi^{s+d}u,v)=\dist(\phi^T v,v).
+$$
+Consider a sequence of such pairs with errors tending to zero and
+$0<\tau\le T_j\le B<\infty$. By compactness, a subsequence of
+$(v_j,T_j)$ converges in $Y\times[\tau,B]$ to some $(v_*,T_*)$ with
+$\phi^{T_*}v_*=v_*$ and $T_*>0$. We may choose the returning pair
+independently at each stage. In the example above we can take $\tau=1$
+and $B=7$ for all choices of labels.
+
+There are two problems to address. How do we ensure that the image
+of the family meets the family? And when $h$ approaches $d$, how
+do we obtain a positive lower bound on $T$?
+
+{{< pagebreak >}}
+
+# The four Lagrangian faces {#how-the-starting-point-disappears-from-the-area}
+
+A **strong filling** is a compact symplectic six-manifold with boundary
+$Y$ and a collar on which the symplectic form is $\dd(\rho\beta)$.
+Here $\beta$ is a positive defining form for $\xi$ and $\rho$ increases
+outwards to $1$ at the boundary. We complete the filling by extending
+the collar to infinity. Writing $\alpha=f\beta$ with $f>0$ and setting
+$\rho=rf(y)$ gives the primitive $r\alpha$ in the new coordinates.
+By compactness of $Y$, these coordinates are defined for all sufficiently
+large $r$.
+
+Let $X_0,X_1$ be two completed fillings, possibly two copies of the
+same filling. On $P=X_0^-\times X_1$ we reverse the symplectic form
+on the first factor. On the product of the ends the symplectic form
+is $\Omega=\dd\lambda$. We use the primitive $\lambda$ and the
+parametrization $j$ given by
+$$
+ \lambda=-r_0\alpha_0+r_1\alpha_1,\qquad
+ j(r,s,y)=\big((r,y),(r,\phi^s y)\big).
+$$
+Here $\alpha_i$ is the copy of $\alpha$ in factor $i$.
+By Cartan's formula, $\mathcal L_R\alpha=\iota_R\dd\alpha+\dd(\alpha(R))=0$.
+Since the flow preserves $\alpha$ and $\alpha(R)=1$, the map
+$(s,y)\mapsto\phi^s y$ pulls back $\alpha$ to $\alpha+\dd s$.
+In the signed product the two terms involving $\alpha$ cancel, giving
+$$
+ j^*\lambda=-r\alpha+r(\alpha+\dd s)=r\,\dd s,\qquad
+ j^*\Omega=\dd r\wedge\dd s .
+$$
+
+```{=latex}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[axis] (.35,.45)--(6.6,.45) node[right] {\(r\)};
+  \draw[axis] (.7,.17)--(.7,3.85) node[above] {\(s\)};
+  \fill[ice] (1.4,1) rectangle (5.9,3.35);
+  \foreach \y/\l in {1/c,3.35/{c+h}}{
+    \draw[ocean,line width=1.5pt] (1.4,\y)--(5.9,\y);
+    \node[left=4pt] at (.7,\y) {\(\l\)};}
+  \foreach \x/\l in {1.4/a,5.9/b}{
+    \draw[accent] (\x,1)--(\x,3.35);
+    \node[below=2pt] at (\x,.45) {\(\l\)};}
+  \node[ink] at (3.65,2.14) {\(Q_h\)};
+  \fill[ink] (5.9,2.12) circle (2.5pt);
+  \draw[slate,->] (6.08,2.12)--(7.85,2.12);
+  \draw[ink,fill=ice!55,rounded corners=7pt] (8,1) rectangle (14.1,3.25);
+  \node[marktext] at (11.05,2.74) {one copy of \(Y\)};
+  \node at (11.05,2.12) {\(\big((b,y),(b,\phi^s y)\big)\)};
+  \node[marktext] at (11.05,1.48) {as \(y\) varies};
+\end{tikzpicture}
+\figcap{labels}{The rectangle records radius and time. The point \(y\)
+drops out of the area calculation but is still the first point in each
+ordered pair. Varying one edge parameter and \(y\) gives a six-dimensional face.}
+\end{diagram}
+```
+
+Fix a rectangle $Q_h=[a,b]\times[c,c+h]$ in the common end
+coordinates, let $w=b-a$, and set $K_h=j(\partial Q_h\times Y)$.
+On each edge either $\dd r$ or $\dd s$ vanishes, so the restriction
+of the symplectic form to the corresponding face is zero. Since
+each face has half the dimension of $P$, it is Lagrangian wherever
+it is embedded.
+
+For example, the face at $s=c$ has fixed time and variable radius.
+On the face at $r=a$, the radius is fixed and the second point runs
+through the time interval. At a corner both descriptions give the
+same copy of $Y$.
+
+The first factor of $j$ determines $r$ and $y$. Thus two distinct
+labels for the same point give $\phi^{s_2-s_1}y=y$ with
+$0<s_2-s_1\le h$. Conversely, if $h\ge S_\alpha$ a shortest orbit
+gives two labels for the same point on the edge $r=a$. It follows
+that the parametrization of $K_h$ is embedded precisely for
+$0<h<S_\alpha$.
+
+{{< pagebreak >}}
+
+# The smooth Lagrangian suspension {#how-an-oval-became-four-edges}
+
+The construction in the notes of 4 December 2026 used a smooth
+curve in the parameter plane. Following Mohnke's construction for
+Reeb chords, take a disk $D$ with smooth boundary inside a rectangle
+of height $h<S_\alpha$. We obtain a closed Lagrangian, called a
+**suspension**, by setting
+$$
+ L_D=j(\partial D\times Y).
+$$
+We seek to compare the area $|D|$ with the cost of displacing $L_D$.
+Let $K$ be a compact set and consider a Hamiltonian motion $F_t$ on
+a neighbourhood of $K$, starting at the inclusion. We take its
+generator $H_t$ with the convention $\iota_{X_{H_t}}\Omega=-\dd H_t$
+and define the **cost** of the motion by
+$$
+ E(F,K)=\int_0^1\left(\max_{F_tK} H_t-\min_{F_tK}H_t\right)\dd t .
+$$
+The generator is part of the data of the motion. Here $t$ is the
+Hamiltonian time and $s$ is the time of the Reeb flow used to
+parametrize the pairs. We say that $F$ **displaces** $K$ if
+$F_1K\cap K=\varnothing$.
+
+```{=latex}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x in {0,5.05,10.10}{
+    \draw[slate!75,densely dashed] (\x,.73) rectangle ++(4.05,2.38);}
+  \draw[ocean,thick,fill=ice] (2.025,1.92) ellipse (1.66 and .92);
+  \draw[ocean,thick,fill=ice,rounded corners=10pt] (5.20,.88) rectangle (8.95,2.96);
+  \fill[ice] (10.10,.73) rectangle (14.15,3.11);
+  \draw[ocean,very thick] (10.10,.73) rectangle (14.15,3.11);
+  \draw[accent,line width=2.1pt] (10.1,.73)--(14.15,.73);
+  \node[marktext] at (2.025,.22) {a smooth oval};
+  \node[marktext] at (7.075,.22) {rounding from inside};
+  \node[marktext] at (12.125,.22) {the limiting boundary};
+  \node at (2.025,1.92) {\(|D|\)};
+  \node at (7.075,1.92) {\(|D_i|\nearrow wh\)};
+  \node at (12.125,1.92) {\(wh\)};
+\end{tikzpicture}
+\figcap{ovals}{The limit retains a whole initial time edge, drawn in rust.
+A return of very short duration must start close to this edge.
+The two constant-radius edges allow inputs arbitrarily close to it.}
+\end{diagram}
+```
+
+An early approach was to seek a single motion which displaced all
+pairs of equal radius in a given band. Such a motion would displace
+every suspension in the band, irrespective of its time interval.
+On 20 December we restricted the problem to pairs on a single
+trajectory with time labels in a fixed interval. The areas of the
+smooth disks approach $wh$ from below, which raised the question
+of whether a motion of cost exactly $wh$ could displace $K_h$.
+
+For an embedded rectangle, there must be an intersection at this
+cost. This gives a way to obtain a returning pair to which we can
+apply the argument of Section 2.
+
+The four faces form a **Lagrangian tetragon**, in the terminology of
+Entov and Polterovich. Their interlinking results concern trajectories
+connecting two opposite faces for Hamiltonians which separate the
+other two. Here we consider an intersection of the union of all
+four faces with its final image. The input and output may belong
+to any faces, including the same one.
+
+{{< pagebreak >}}
+
+# The area of holomorphic disks {#what-a-holomorphic-disk-can-cost}
+
+The main analytic estimate is Lemma 5.1 of the manuscript. When
+$h<S_\alpha$, every compactly supported Hamiltonian which displaces
+$L_D$ has global Hofer length at least $A=|D|$. Here the **global
+Hofer length** is the integral of the oscillation of $H_t$ on all of
+$P$. To establish the estimate we first study the areas of
+holomorphic disks with boundary on $L_D$.
+
+Let $J$ be an $\Omega$-compatible almost complex structure and let
+$u$ be a $J$-holomorphic disk, i.e., a map satisfying $du\circ i=J\circ du$,
+where $i$ is the standard complex structure on the disk. Take its
+boundary on $L_D$ and suppose its image lies in the product of the
+ends. Project the boundary to $\partial D$. If the resulting loop
+has winding number $k$, Stokes' theorem gives
+$$
+  \int u^*\Omega=\int_{\partial\mathbb D}u^*\lambda
+        =k\int_{\partial D}r\,\dd s=kA .
+$$
+The last equality is the planar area formula
+$\int_{\partial D}r\,\dd s=|D|$. A nonconstant disk has positive area
+and hence $k\ge 1$. This computation uses the primitive on the
+entire image of $u$. For a general strong filling we must account
+for disks which leave the ends.
+
+```{=latex}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[slate!13,rounded corners=4pt] (.2,.6) rectangle (2.73,3.12);
+  \fill[ice] (2.55,.6) rectangle (14.05,3.12);
+  \fill[sand] (5.3,.6) rectangle (8.6,3.12);
+  \foreach \x/\lab in {5.3/M,8.6/{2M}}{
+    \draw[guide] (\x,.42)--(\x,3.26);
+    \node[below] at (\x,.42) {\(\lab\)};}
+  \node[marktext] at (1.37,1.82) {interior};
+  \node[marktext,text=rust] at (6.95,2.74) {area \(\geq\kappa M\)};
+  \draw[accent,->] (12.8,2.5) .. controls (10,2.24) and (7.85,.99) .. (4.11,1.47);
+  \draw[ocean,very thick] (12.8,2.5) .. controls (9,2.7) and (9,.8) .. (12.8,1.17);
+  \draw[ink,semithick] (12.8,.85)--(12.8,2.86);
+  \foreach \y in {2.5,1.17}{\fill[ink] (12.8,\y) circle (2pt);}
+  \node[marktext] at (11.4,3.55) {translated boundary};
+  \draw[slate,->] (12.75,3.36)--(12.79,2.94);
+  \draw[axis] (9.3,.32)--(14.12,.32) node[right] {\(r_i\)};
+\end{tikzpicture}
+\figcap{shell}{One filling factor. A projected disk reaching below \(M\)
+from a boundary above \(2M\) crosses the shaded shell. The curves indicate
+the radial extent of two possible projections.}
+\end{diagram}
+```
+
+We translate both radii outwards by $\rho$. On the suspension the
+primitive changes by the exact term $\rho\,\dd s$. Indeed, contraction
+of $\Omega$ with the translation vector field pulls back to $\dd s$.
+Thus the Hamiltonian $-s$ on the suspension produces the same normal
+motion. We extend it near the moving Lagrangian and cut it off.
+Conjugation by the resulting Hamiltonian diffeomorphism preserves
+Hofer lengths and hence displacement energy.
+
+Choose a split almost complex structure which is cylindrical far
+out in each factor. Rescaling $M\le r_i\le 2M$ to $1\le r_i\le 2$
+preserves this structure and divides areas by $M$. By monotonicity,
+a disk projection crossing the rescaled shell has area at least
+some fixed $\kappa>0$. The two projected areas add after conjugating
+the first projection to account for the reversed sign. We choose
+$\kappa M>A$ and translate $L_D$ above $2M$. A disk of area less
+than $A$ must then stay in the ends, where the winding calculation
+forces it to be constant.
+
+For exact fillings with the specified primitives at infinity, the
+Stokes calculation applies globally after translation and Chekanov's
+displacement inequality gives the bound. For general strong fillings
+we must also account for holomorphic spheres of area less than $A$.
+
+{{< pagebreak >}}
+
+# Compactness in dimension five {#where-dimension-five-enters}
+
+Suppose a Hamiltonian of Hofer length $l<A$ displaces the translated
+suspension. In Appendix A we consider disks in the zero relative
+class with a boundary marked point mapped to a fixed point $p_*$ on
+the suspension. A parameter $q\in[0,1]$ scales the Hamiltonian term
+in the disk equation.
+
+The symplectic area vanishes, so the energy comes from cutting off
+the Hamiltonian along a strip. The increasing cutoff contributes
+at most the integral of the maximum of the Hamiltonian, and the
+decreasing cutoff at most minus the integral of its minimum.
+Allowing a small perturbation gives $ql+\epsilon<A$.
+
+At $q=0$ the only solution is the constant disk at $p_*$. At $q=1$,
+pulling back by the motion gives paths between disjoint compact
+sets, with a uniform positive energy cost on each slice. A
+sufficiently long strip violates the energy bound, so there are
+no solutions at $q=1$.
+
+On a fixed disk in the zero relative class the Fredholm index is
+six. The constraint at $p_*$ removes six dimensions and varying
+$q$ adds one. The regular constant disk gives one boundary point
+of a one-dimensional moduli space. If we can rule out *bubbling*,
+compactness requires an even number of boundary points.
+
+```{=latex}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[fill=ice,draw=ocean,thick] (2,1.83) circle (1.4);
+  \fill[ink] (.6,1.83) circle (2.4pt) node[left=3pt] {\(p_*\)};
+  \fill[rust] (2.4,2.12) circle (2.2pt);
+  \draw[guide] (2.4,2.12)--(4.4,2.12);
+  \draw[fill=sand,draw=rust,thick] (5.3,2.12) circle (.90);
+  \draw[draw=rust] (4.4,2.12) arc[start angle=180,end angle=360,x radius=.9,y radius=.26];
+  \draw[draw=rust,dashed] (4.4,2.12) arc[start angle=180,end angle=0,x radius=.9,y radius=.26];
+  \fill[rust] (4.4,2.12) circle (2.2pt);
+  \node[marktext] at (2,.10) {principal disk};
+  \node[marktext] at (5.3,.77) {sphere};
+  \draw[rulegray] (6.88,.17)--(6.88,3.34);
+  \node[marktext,anchor=west] at (7.5,2.91) {disk family with one interior mark};
+  \node[ink,anchor=west] at (7.5,2.32) {\(1+2=3\)};
+  \node[marktext,anchor=west] at (7.5,1.6) {possible sphere images};
+  \node[ink,anchor=west] at (7.5,1.03) {\(2+6=8\)};
+  \node[text=rust,anchor=west] at (7.5,.29) {\(3+8-12=-1\)};
+\end{tikzpicture}
+\figcap{bubbles}{The two rust points have to map to the same point in
+the twelve-dimensional product. For total sphere Chern number zero,
+a transverse incidence would have negative dimension.}
+\end{diagram}
+```
+
+The principal disk energy plus the bubble areas is at most
+$l+\epsilon<A$. Section 5 excludes nonconstant disk bubbles. The
+maximum principle confines the family to a compact region and
+keeps nonconstant spheres away from the translated boundary.
+
+In a six-dimensional filling a simple sphere of Chern number $m$
+has unmarked expected dimension $2m$. Generic structures on the
+factors exclude negative Chern numbers. For positive total sphere
+Chern number $m$, the unmarked principal disk family has expected
+dimension $1-2m<0$.
+
+If the total Chern number is zero, every nonconstant projection
+has Chern number zero. The simple spheres are isolated and their
+multiple covers have the same images. A nonconstant projection
+thus confines the possible attachment points to a countable union
+of images of dimension at most eight, two from the sphere and
+six from the other factor. We perturb the disk equation with the
+split structure fixed to achieve transversality. The disk family
+with one interior mark has dimension three, so $3+8<12$ excludes
+the incidence. This count uses the dimensions of the two fillings.
+The disk area calculation holds in any contact dimension. With
+bubbling excluded we obtain a compact one-manifold with one
+boundary point, a contradiction.
+
+{{< pagebreak >}}
+
+# The displacement threshold for the four faces {#the-price-of-moving-all-four-faces}
+
+Let $h<S_\alpha$ and suppose that $F$ displaces $K_h$ at cost $E$.
+Since $F_1K_h$ and $K_h$ are compact and disjoint, the same motion
+displaces $L_{D_i}$ for all sufficiently close inner roundings $D_i$
+of the rectangle.
+
+To apply Lemma 5.1, we need a bound on global Hofer length in
+terms of the oscillation on the moving faces. At each time subtract
+the midpoint of the maximum and minimum of $H_t$ on $F_tK_h$,
+smoothing this time-dependent constant as needed. Multiply by a
+cutoff equal to one near the path of the faces. The modified
+Hamiltonian generates the same motion near $K_h$. For any prescribed
+$\eta>0$, the smoothing and cutoff can be chosen so that the global
+Hofer length is at most $E+\eta$. Lemma 5.1 gives
+$$
+ |D_i|\le E+\eta,\qquad |D_i|\longrightarrow wh,
+ \qquad\text{hence}\qquad E\ge wh .
+$$
+
+```{=latex}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\step in {0/3.05,7.45/3.68}{
+    \begin{scope}[shift={(\x,0)}]
+    \fill[ice] (0,.87) rectangle (3.05,2.88);
+    \fill[sand] (\step,.87) rectangle ++(3.05,2.01);
+    \draw[ocean,thick] (0,.87) rectangle (3.05,2.88);
+    \draw[accent] (\step,.87) rectangle ++(3.05,2.01);
+    \draw[slate,->] (1.525,3.3)--++(\step,0);
+    \end{scope}}
+  \draw[ink,line width=2pt] (3.05,.87)--(3.05,2.88);
+  \node[fill=white,inner sep=2pt] at (3.05,3.3) {\(w\)};
+  \node[fill=white,inner sep=2pt] at (10.815,3.3) {\(w+\rho\)};
+  \draw[<->,rust] (10.5,1.9)--(11.13,1.9);
+  \node[text=rust] at (10.815,2.3) {\(\rho\)};
+  \node[marktext] at (3.05,.35) {contact along a whole edge};
+  \node[marktext] at (10.815,.35) {disjoint at cost \((w+\rho)h\)};
+\end{tikzpicture}
+\figcap{threshold}{Radial translation is especially transparent in
+the parameter plane. The proof that equality forces an intersection
+applies even to motions that leave this plane.}
+\end{diagram}
+```
+
+We can strengthen the lower bound to a strict inequality for any
+displacing motion. Suppose the cost is exactly $wh$, and consider
+the first time at which the accumulated cost reaches this value.
+On the remaining interval $H_t$ is constant on the moving faces.
+Its vector field is therefore symplectically orthogonal to each
+face and, by the Lagrangian condition, tangent to it. At a corner
+the field is tangent to both incident faces. The remaining motion
+only reparametrizes their union, so displacement already holds at
+the first time when the cost reaches $wh$. By compactness the sets
+are disjoint a little earlier, in contradiction with the lower bound.
+
+To see that the lower bound is sharp, translate the radius by
+$w+\rho$ for $\rho>0$. On a slightly enlarged embedded rectangle
+take $H=-(w+\rho)(s-c-h/2)$. The form $\dd r\wedge\dd s$ gives
+radial velocity $w+\rho$. The differential of the generator
+annihilates the $Y$-directions, so we can extend the generator off
+the parametrized family and retain this velocity there. Its
+oscillation is $(w+\rho)h$, which tends to $wh$ as $\rho$ tends to
+zero.
+
+Together with the embedding criterion of Section 3, this gives the
+following alternative.
+
+> **Consequence of Theorem 5.2.** A motion with $E(F,K_h)\le wh$ gives either
+> $S_\alpha\le h$ or a point in $F_1K_h\cap K_h$. In the second
+> case the returning input and its image may be distinct points.
+
+{{< pagebreak >}}
+
+# The least period as a supremum {#reading-a-period-from-an-energy-graph}
+
+Let $e_P(K)$ denote the displacement energy of $K$, i.e., the
+infimum of the global Hofer lengths of Hamiltonians displacing it.
+Restricting to the moving set gives at most the global oscillation, and the
+cutoff argument in Section 7 gives the opposite inequality for
+the infima. Thus Theorem 5.2 gives
+$$
+                     e_P(K_h)=wh\qquad (0<h<S_\alpha).
+$$
+We now fix the contact form, the fillings, the time origin and the
+radial band, and vary the height $h$.
+
+```{=latex}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \x in {0,7.45}{
+   \begin{scope}[shift={(\x,0)}]
+   \draw[axis] (.52,.84)--(6.26,.84) node[right] {\(h\)};
+   \draw[axis] (.52,.84)--(.52,4.52);
+   \node[anchor=west,marktext] at (.67,4.3) {energy};
+   \node[below left=1pt] at (.52,.84) {\(0\)};
+   \end{scope}}
+ \fill[ice] (.53,.855)--(4.99,.855)--(4.99,3.74)--cycle;
+ \draw[guide] (.52,3.74)--(4.99,3.74)--(4.99,.84);
+ \draw[ocean,line width=1.6pt] (.52,.84)--(4.99,3.74);
+ \draw[ocean,fill=white,thick] (4.99,3.74) circle (2.5pt);
+ \node[below=1pt] at (4.99,.84) {\(S_\alpha\)};
+ \node[below right=2pt,ink] at (.6,3.74) {\(wS_\alpha\)};
+ \node[slate,rotate=33] at (2.62,2.56) {slope \(w\)};
+ \draw[ocean,line width=1.6pt,->] (7.97,.84)--(13.45,4.40);
+ \node[slate,rotate=33] at (10.38,2.78) {slope \(w\)};
+ \node[marktext] at (3.4,.02) {a least period exists};
+ \node[marktext] at (10.9,.02) {hypothetical aperiodic flow};
+\end{tikzpicture}
+\figcap{energy}{Only embedded rectangles enter the graph. The open
+circle marks the first height at which two labels coincide. No value is
+asserted there by the straight-line formula.}
+\end{diagram}
+```
+
+By Section 3, the embedded heights form the interval $(0,S_\alpha)$.
+Taking the supremum over this interval gives Corollary 5.3 of the
+manuscript,
+$$
+ \boxed{\displaystyle
+   S_\alpha=\frac1w
+       \sup_{\;h>0\,:\ j|_{\partial Q_h\times Y}\ \text{embedded}}
+             e_P(K_h).}
+$$
+
+The definition of $e_P$ allows Hamiltonians which pass through
+the interiors of the fillings. The formula shows that at fixed
+width the supremum is determined by the prescribed form alone.
+Changing the width scales all the energies on the embedded
+interval by the same factor.
+
+Thus a uniform upper bound $C$ on the cost of displacing $K_h$ for
+every embedded height gives $S_\alpha\le C/w$. We may choose a
+different motion for each $h$. Conversely, if $S_\alpha$ is finite,
+the bound $C=wS_\alpha$ can be realized by actual displacing
+motions at each embedded height. Indeed, for each $h<S_\alpha$ we
+can choose $\rho>0$ so that $(w+\rho)h<wS_\alpha$. The permissible
+extra translation tends to zero as $h$ approaches $S_\alpha$.
+
+The next argument uses the intersection forced at cost $wh$ to
+obtain a bound on the period from the endpoints of the motion.
+
+{{< pagebreak >}}
+
+# The signed lag near the initial time face {#the-small-strip-where-time-can-disappear}
+
+Fix $d>0$ and take $0<h<d$. We want a condition on the motion
+which guarantees a positive lower bound on $T=d+s-s'$ for any
+return given by Theorem 5.2. The condition must be stated in terms
+of inputs we can identify without knowing the returning pair.
+
+Take a Riemannian metric $g$ with $g(R,\cdot)=\alpha$, so that
+$R$ is a unit vector field perpendicular to the contact planes.
+Call an input $(r,s,y)$ on the four edges **eligible** if its output
+has the form $((r',u),(r',v))$ with $a\le r'\le b$. Define
+$z=\phi^{s+d}u$ and let $\varepsilon$ be the supremum of
+$\dist_g(v,z)$ over eligible inputs, or zero if the eligible set
+is empty. Any return is eligible and satisfies $v=\phi^{s'}u$.
+Writing $x=s-c$, $q=c+h-s'$ and $\delta=d-h$, we have
+$$
+             z=\phi^T v,\qquad T=\delta+x+q .
+$$
+
+```{=latex}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[ice] (.4,.6) rectangle (6.2,1.23);
+  \fill[sand] (.4,2.87) rectangle (6.2,3.5);
+  \draw[ink,semithick] (.4,.6) rectangle (6.2,3.5);
+  \draw[guide] (.4,1.23)--(6.2,1.23) (.4,2.87)--(6.2,2.87);
+  \node[marktext,text=ocean] at (3.3,.915) {input near \(c\)};
+  \node[marktext,text=rust] at (3.3,3.185) {output near \(c+h\)};
+  \fill[ocean] (.4,1.04) circle (2.1pt);
+  \fill[rust] (6.2,3.28) circle (2.1pt);
+  \draw[slate,->] (.4,1.04) .. controls (2.1,2.64) and (4.6,1.65) .. (6.2,3.28);
+  \fill[ice] (8.5,.6)--(12.4,.6)--(8.5,3.25)--cycle;
+  \draw[axis] (8.5,.6)--(13.8,.6) node[right] {\(x\)};
+  \draw[axis] (8.5,.6)--(8.5,3.77) node[above] {\(q\)};
+  \draw[accent] (8.5,3.25)--(12.4,.6);
+  \node[below=2pt] at (12.4,.6) {\(\varepsilon-\delta\)};
+  \node[marktext] at (12.0,2.68) {\(x+q\leq\varepsilon-\delta\)};
+  \fill[ink] (8.5,.6) circle (2pt) node[below left] {\(0\)};
+\end{tikzpicture}
+\figcap{strip}{When \(\varepsilon>\delta\), a sufficiently short return must lie in the triangle
+on the right. To test its possible input we need only the projection
+onto the \(x\)-axis. The output time \(s'\) can remain unknown.}
+\end{diagram}
+```
+
+The Reeb trajectories are geodesics for this metric since
+$g(\nabla_R R,V)=\dd\alpha(R,V)=0$. For nearby endpoints define
+the **signed lag** by $\ell(v,z)=\alpha_v(\exp_v^{-1}z)$. Choose
+a fixed positive number smaller than the injectivity radius. If
+$T$ is below this number, the Reeb arc from $v$ to $\phi^T v$ is
+the minimizing geodesic, and we have
+$$
+              \delta+x\le T=\ell(v,z)=\dist_g(v,z)\le\varepsilon .
+$$
+Consequently we can exclude all such short returns by requiring
+the following implication on eligible inputs.
+$$
+  0\le x\le\varepsilon-\delta
+      \quad\Longrightarrow\quad \ell(v,z)<\delta+x .
+$$
+The signed estimate is confined to the strip next to the initial
+time face. In taking a limit we still require the distance error
+to tend uniformly to zero on all eligible inputs.
+
+If $\varepsilon<\delta$, the strip is empty. If we have only
+$\ell\le\delta$ on the strip, a short return forces $x=q=0$.
+In this case we can exclude it by requiring the image of the
+entire initial time face, including its interior, to be disjoint
+from the final time face.
+
+In the first version of the argument on 20 December 2026, we
+required a signed bound on every eligible pair. The decomposition
+$T=\delta+x+q$ shows why the initial strip suffices. The transverse
+component of the error can be large relative to $\delta$ provided
+that the total error tends to zero and the signed estimate holds.
+
+{{< pagebreak >}}
+
+# The fixed-shift criterion and the Hopf flow {#two-motions-with-the-same-error}
+
+Fix $d$ and $g$, and consider a sequence of motions with $0<h_j<d$,
+costs at most $w_jh_j$ and $\varepsilon_j\to0$. Assume that the
+strict signed estimate of Section 9 holds for all sufficiently large
+$j$. If $S_\alpha\le h_j$ for any $j$, then $S_\alpha<d$ and the
+desired conclusion follows. Otherwise Theorem 5.2 gives a return
+at each stage. The signed estimate gives a uniform $\tau>0$ such
+that $\tau\le T_j\le d+h_j$ for all sufficiently large $j$. Choose
+a subsequence along which $h_j$ tends to its lower limit and apply
+compactness as in Section 2. We obtain the bound of Theorem 6.2.
+$$
+                  \boxed{S_\alpha\le d+\liminf_j h_j\le 2d.}
+$$
+
+We can see the role of the sign explicitly on the unit sphere
+$S^5\subset\C^3$ with $\alpha=\tfrac12\sum_k(x_k\,\dd y_k-y_k\,\dd x_k)$.
+The Reeb flow is the Hopf flow, given by multiplication by $e^{2it}$,
+and its least period is $P_0=\pi$. Take $g$ to be one quarter of the
+round metric. Then $R$ has unit speed and the injectivity radius
+is $P_0/2$. Fix $d=P_0/2$ and take $h=d-\eta$ for small $\eta>0$.
+
+```{=latex}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\lab in {3.15/{+h},10.8/{-h}}{
+    \begin{scope}[shift={(\x,2.1)}]
+      \draw[slate!75,thick] (0,0) circle (1.53);
+      \draw[slate,->] (205:1.53) arc[start angle=205,end angle=248,radius=1.53];
+      \fill[ink] (90:1.53) circle (2.1pt) node[above] {\(z\)};
+      \node[marktext] at (0,0) {shift \(\lab\)};
+    \end{scope}}
+  \begin{scope}[shift={(3.15,2.1)}]
+    \draw[ocean,line width=1.8pt,->] (55:1.53) arc[start angle=55,end angle=88,radius=1.53];
+    \fill[ocean] (55:1.53) circle (2pt) node[right=3pt] {\(v\)};
+    \node[marktext,text=ocean,anchor=west] at (1.9,.45) {\(\ell=+\eta\)};
+    \node[marktext] at (0,-1.96) {\(T=\eta\longrightarrow0\)};
+  \end{scope}
+  \begin{scope}[shift={(10.8,2.1)}]
+    \draw[rust,line width=1.65pt,->] (125:1.53) arc[start angle=125,end angle=447,radius=1.53];
+    \draw[rust,densely dashed,thick] (125:1.53) arc[start angle=125,end angle=90,radius=1.53];
+    \fill[rust] (125:1.53) circle (2pt) node[left=3pt] {\(v\)};
+    \node[marktext,text=rust,anchor=west] at (1.9,.45) {\(\ell=-\eta\)};
+    \node[marktext] at (0,-1.96) {\(T=P_0-\eta\longrightarrow P_0\)};
+  \end{scope}
+\end{tikzpicture}
+\figcap{hopf}{Both endpoints are a distance \(\eta\) from their targets.
+On the right the shortest arc runs backwards, while the positive Reeb
+arc runs almost once around the circle.}
+\end{diagram}
+```
+
+Consider the Hamiltonians $\pm hr_1$, cut off outside the compact
+paths in the ends. Both fix the first point and move the second
+by Reeb time $h$ or $-h$. The cost is $wh$ in both cases and
+every input is eligible.
+
+For the forward motion the initial face maps to the final one. At
+such a return $s=c$, $s'=c+h$ and $\ell=T=d-h=\eta$, so the strict
+inequality fails. For any fixed $d<P_0/2$, the forward motions as
+$h$ tends to $d$ give errors tending to zero for a form with
+$S_\alpha=P_0>2d$.
+
+For the backward motion we have $v=\phi^{s-h}u$ for every input,
+so $z=\phi^{d+h}v=\phi^{-\eta}v$. In this case the signed lag is
+$-\eta$ on the eligible set and the strict estimate holds. For
+example, the final face maps to the initial one with $s=c+h$,
+$s'=c$ and $T=P_0-\eta$. Taking $\eta$ to zero shows that the
+bound $S_\alpha\le 2d$ is sharp. The choice of $d=P_0/2$ here uses
+the known period of the Hopf flow.
+
+The review of 21 December also gives a counterexample to the same
+bound for a single approximate motion. Take $0<\eta<P_0/6$,
+$d=P_0/2-\eta$ and $h=d-\eta$ in the backward motion. Then
+$z=\phi^{-3\eta}v$, so the error is $3\eta$ and the signed lag is
+$-3\eta$. The strict inequality holds even though $2d<P_0$.
+Here decreasing the error changes $d$ at each stage.
+
+{{< pagebreak >}}
+
+# The displacement obstruction on the flat torus {#a-closed-orbit-that-displacement-misses}
+
+The unit cosphere bundle of the flat three-torus illustrates the
+role of the embedding condition in Corollary 5.3. We can write the
+contact manifold, contact form and Reeb flow as
+$$
+ Y=(\R^3/\Z^3)\times S^2,\qquad
+ \alpha=p\cdot\dd q,\qquad \phi^t(q,p)=(q+tp,p).
+$$
+A closed orbit requires $tp$ to be an integer vector. Since $|p|=1$,
+the least period is one, attained in any coordinate direction.
+On the cover $\R^3/N\Z^3$ for a positive integer $N$, the same
+calculation gives least period $N$.
+
+```{=latex}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[ice] (.6,.62) rectangle (3.53,3.55);
+  \draw[ocean,thick] (.6,.62) rectangle (3.53,3.55);
+  \draw[accent,->] (.6,2.05)--(3.53,2.05);
+  \foreach \x in {.6,3.53}{\fill[ink] (\x,2.05) circle (2.2pt);}
+  \node[marktext] at (2.065,2.63) {time \(1\)};
+  \node[marktext] at (2.065,.16) {ends identified};
+  \draw[slate,->] (4.72,2.05)--(5.96,2.05) node[midway,above,marktext] {lift};
+  \fill[ice] (6.88,.62) rectangle (13.81,2.93);
+  \draw[ocean,thick] (6.88,.62) rectangle (13.81,2.93);
+  \foreach \x in {9.19,11.50}{\draw[guide] (\x,.62)--(\x,2.93);}
+  \draw[accent,->] (6.88,1.77)--(9.19,1.77);
+  \draw[slate,thick,densely dashed,->] (9.19,1.77)--(13.81,1.77);
+  \foreach \x in {6.88,9.19,13.81}{\fill[ink] (\x,1.77) circle (2.1pt);}
+  \node[marktext] at (8.035,2.22) {time \(1\)};
+  \draw[slate,<->] (6.88,3.28)--(13.81,3.28)
+    node[midway,fill=white,inner sep=3pt] {time \(3\)};
+  \node[marktext] at (10.345,.16) {only the outer ends are identified};
+\end{tikzpicture}
+\figcap{cover}{One coordinate direction for \(N=3\). A loop downstairs
+lifts to a path joining different points upstairs. Its third traversal
+closes. The actual cover triples all three coordinate lengths.}
+\end{diagram}
+```
+
+Fix any height $h>0$ and choose an integer $N>h$. For the standard
+cotangent disk fillings the cover extends over the fillings. We lift
+the paths of the Hamiltonian motion starting at the inclusion upstairs.
+Uniqueness for the reversed paths ensures that the lifted maps are
+injective. Since the faces upstairs project onto the faces downstairs,
+pulling back the generator preserves its oscillation on them, even
+when distinct labels downstairs give the same point.
+
+A motion displacing the faces downstairs would give a displacing
+motion upstairs at the same cost. The lifted rectangle is embedded
+since $h<N$, so Section 7 requires a cost strictly larger than $wh$.
+In particular $e_P(K_h)\ge wh$ for every $h$. The unrestricted
+supremum is therefore infinite for this form with $S_\alpha=1$.
+
+Proposition 8.2 gives the same displacement obstruction for every
+pair of strong fillings of this contact manifold. Using a theorem
+of Bowden, Gironella and Moreno, we show that the inclusion of the
+boundary induces an isomorphism on fundamental groups. This gives
+the required extensions of the boundary covers to both fillings.
+
+Now fix $N>2d$ and consider the fixed-shift criterion. If the lifted
+errors tended uniformly to zero, the short minimizing segments
+upstairs would project to minimizing segments downstairs. Eligibility
+depends only on the radii, and the distances and signed lags would
+agree for the pulled-back form and metric. The criterion upstairs
+would give $N\le 2d$, a contradiction. Thus for some eligible pairs
+the short segment connecting the endpoints downstairs must lift
+to a segment ending on a different sheet from the lifted target.
+
+{{< pagebreak >}}
+
+# The remaining open problem {#what-remains-to-be-constructed}
+
+We return to the existence question for a prescribed form $\alpha$.
+In Open Problem 7.3 I ask whether we can carry out at least one of
+the following constructions without assuming the existence of a
+closed Reeb orbit. The choice of construction may depend on $\alpha$.
+
+1. Choose a rectangle of any positive height, allowing repeated
+   labels, and find a Hamiltonian motion of cost at most $wh$ which
+   displaces $K_h$. Theorem 5.2 gives $S_\alpha\le h$.
+2. Fix $d>0$ and an adapted metric $g$. Find a sequence of rectangles
+   and motions with $0<h_j<d$ and $E_j\le w_jh_j$ whose errors tend
+   uniformly to zero on all eligible inputs. For all sufficiently
+   large $j$, require the signed estimate of Section 9 or one of
+   the alternatives in Corollary 6.3. This gives $S_\alpha\le 2d$.
+
+To see the difficulty in the second construction, consider
+$H=d r_1$, which advances the point on the second end by time $d$.
+It gives the prescribed shift at cost $wd>wh$. Using $H=hr_1$
+gives cost $wh$, and the initial face maps to the final one. As
+$h$ tends to $d$ this produces precisely the short returns we need
+to exclude. We need the cost bound and the condition on the
+endpoints for the same motion.
+
+The flat cosphere example shows that the first construction can
+fail at every height even for a form with a closed Reeb orbit.
+The second construction allows an intersection and seeks enough
+control of the endpoints to deduce a period. For a general
+prescribed form, constructing motions satisfying either alternative
+remains open.
+
+## Source and further reading {.unnumbered}
+
+The numbered results are from Wolfgang Schmaltz, *A Four-Edge
+Reduction of the Weinstein Conjecture for Strongly Fillable Contact
+Five-Manifolds*, 21 December 2026. Sections 5--8 give the reduction,
+and Appendix A contains the disk argument.
+[Download the manuscript (PDF)](a-four-edge-reduction-of-the-weinstein-conjecture-for-strongly-fillable-contact-five-manifolds.pdf)
+
+I directed the investigation and chose to treat the four-edge
+argument separately. OpenAI Codex agents developed and tested
+arguments and drafted both texts. This account draws on the
+December research notes and the adversarial review of 21 December.
+The agents used Python to check finite examples of the time
+inequalities and the signs of the Hopf shifts. Independent
+mathematical review of the manuscript is pending.
+
+- Mohnke's suspension construction and the Lagrangian tetragons of
+  Entov and Polterovich provide the geometric background.
+  [Holomorphic disks and the chord conjecture](https://arxiv.org/abs/math/0008014),
+  [Lagrangian tetragons and instabilities in Hamiltonian dynamics](https://arxiv.org/abs/1510.01748).
+- For displacement energy and disk compactness, see the work of
+  Chekanov and of Frauenfelder and Zehmisch.
+  [Lagrangian intersections, symplectic energy, and areas of holomorphic curves](https://doi.org/10.1215/S0012-7094-98-09506-0),
+  [Gromov compactness for holomorphic discs](https://arxiv.org/abs/1403.6139).
+- The result on fillings used for the covering argument is
+  Theorem B of Bowden, Gironella and Moreno.
+  [Bourgeois contact structures](https://arxiv.org/abs/1908.05749).

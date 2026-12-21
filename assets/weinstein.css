@@ -1,0 +1,21 @@
+.weinstein-macros {
+  display: none;
+}
+
+.weinstein-figure {
+  margin: 1.5rem 0;
+  scroll-margin-top: 5rem;
+}
+
+.weinstein-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  border-radius: 0.25rem;
+}
+
+.weinstein-caption {
+  color: var(--bs-secondary-color);
+  font-size: 0.9rem;
+}

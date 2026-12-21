@@ -1,8 +1,10 @@
 project:
   type: website
   resources: 
-    - CV - Wolfgang Schmaltz.pdf
-    - WOLFGANG_TRAINING.tex
+    - Wolfgang Schmaltz - CV.pdf
+    - mathematics.tex
+    - a-four-edge-reduction-of-the-weinstein-conjecture-for-strongly-fillable-contact-five-manifolds.pdf
+    # - WOLFGANG_TRAINING.tex
 
 website:
   title: 'Wolfgang Schmaltz'
@@ -13,13 +15,19 @@ website:
         file: index.qmd
       - text: Research Mathematics
         file: mathematics.qmd
-      - text: Limitations of AI
-        file: limitations.qmd
+      - text: Weinstein Conjecture
+        file: four-edges-and-the-least-reeb-period.qmd
+      # - text: The Linear Programming of Scale Retracts
+      #   file: scale_retracts.qmd
+      # - text: Limitations of AI
+      #   file: limitations.qmd
       # - text: Forecasting
       # - text: Wolfgang-GPT
         # file: gpt.qmd
-      - text: Wolfgang-GPT
-        file: wolfgang_GPT.ipynb
+      - text: LLMs from the Mathematical Viewpoint
+        file: llm_mathematics.qmd
+      # - text: Semantic Understanding of Mathematics
+      #   file: semantic_understanding.ipynb
 
   # sidebar:
   #     - title: 'Research Mathematics'
@@ -46,8 +54,14 @@ website:
 
 format:
   html:
-    theme: solar
+    respect-user-color-scheme: true
+    theme:
+      light: lightly
+      dark: darkly
     toc: true
+    number-sections: true
+    mainfont: IBMPlexSerif
+    monofont: IBMPlexMono
 
 execute:
   freeze: true # never re-render during project render
