@@ -94,7 +94,7 @@ format:
      REVIEWS/four-edge-reduction-adversarial-review.md (0a70f211)
      The source manuscript is the 21 December edition at 66396f03. -->
 
-**Abstract.** For a prescribed contact form on a strongly fillable
+For a prescribed contact form on a strongly fillable
 five-manifold, we use pairs of points on the same Reeb trajectory to
 associate four Lagrangian faces to a rectangle of width $w$ and height
 $h$. When the rectangle embeds, the union of the faces has displacement
@@ -102,6 +102,9 @@ energy $wh$. At fixed width the supremum of these energies, divided by
 $w$, is the least Reeb period. I explain the proof of this identity
 and how to obtain a period from an intersection at the displacement
 threshold.
+
+The graduate lecture notes include exercises, solutions, and an analytic
+supplement. [Download the lecture notes (PDF)](four-edge-reduction-lecture-notes.pdf)
 
 # Reeb orbits and the Weinstein conjecture {#what-counts-as-a-return}
 
