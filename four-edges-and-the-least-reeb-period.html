@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>A Four-Edge Reduction of the Weinstein Conjecture for Strongly Fillable Contact Five-Manifolds – Wolfgang Schmaltz</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./icon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9f47ffef4126f54cb3294841748c0e96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cafa5ab679b87bc65e0fbba2e947eff0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9f47ffef4126f54cb3294841748c0e96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/weinstein.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Wolfgang Schmaltz</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Profile</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./mathematics.html"> 
+<span class="menu-text">Research Mathematics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./four-edges-and-the-least-reeb-period.html" aria-current="page"> 
+<span class="menu-text">Weinstein Conjecture</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./llm_mathematics.html"> 
+<span class="menu-text">LLMs from the Mathematical Viewpoint</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-counts-as-a-return" id="toc-what-counts-as-a-return" class="nav-link active" data-scroll-target="#what-counts-as-a-return"><span class="header-section-number">1</span> Reeb orbits and the Weinstein conjecture</a></li>
+  <li><a href="#two-travel-times-for-one-pair" id="toc-two-travel-times-for-one-pair" class="nav-link" data-scroll-target="#two-travel-times-for-one-pair"><span class="header-section-number">2</span> A period from two time labels</a></li>
+  <li><a href="#how-the-starting-point-disappears-from-the-area" id="toc-how-the-starting-point-disappears-from-the-area" class="nav-link" data-scroll-target="#how-the-starting-point-disappears-from-the-area"><span class="header-section-number">3</span> The four Lagrangian faces</a></li>
+  <li><a href="#how-an-oval-became-four-edges" id="toc-how-an-oval-became-four-edges" class="nav-link" data-scroll-target="#how-an-oval-became-four-edges"><span class="header-section-number">4</span> The smooth Lagrangian suspension</a></li>
+  <li><a href="#what-a-holomorphic-disk-can-cost" id="toc-what-a-holomorphic-disk-can-cost" class="nav-link" data-scroll-target="#what-a-holomorphic-disk-can-cost"><span class="header-section-number">5</span> The area of holomorphic disks</a></li>
+  <li><a href="#where-dimension-five-enters" id="toc-where-dimension-five-enters" class="nav-link" data-scroll-target="#where-dimension-five-enters"><span class="header-section-number">6</span> Compactness in dimension five</a></li>
+  <li><a href="#the-price-of-moving-all-four-faces" id="toc-the-price-of-moving-all-four-faces" class="nav-link" data-scroll-target="#the-price-of-moving-all-four-faces"><span class="header-section-number">7</span> The displacement threshold for the four faces</a></li>
+  <li><a href="#reading-a-period-from-an-energy-graph" id="toc-reading-a-period-from-an-energy-graph" class="nav-link" data-scroll-target="#reading-a-period-from-an-energy-graph"><span class="header-section-number">8</span> The least period as a supremum</a></li>
+  <li><a href="#the-small-strip-where-time-can-disappear" id="toc-the-small-strip-where-time-can-disappear" class="nav-link" data-scroll-target="#the-small-strip-where-time-can-disappear"><span class="header-section-number">9</span> The signed lag near the initial time face</a></li>
+  <li><a href="#two-motions-with-the-same-error" id="toc-two-motions-with-the-same-error" class="nav-link" data-scroll-target="#two-motions-with-the-same-error"><span class="header-section-number">10</span> The fixed-shift criterion and the Hopf flow</a></li>
+  <li><a href="#a-closed-orbit-that-displacement-misses" id="toc-a-closed-orbit-that-displacement-misses" class="nav-link" data-scroll-target="#a-closed-orbit-that-displacement-misses"><span class="header-section-number">11</span> The displacement obstruction on the flat torus</a></li>
+  <li><a href="#what-remains-to-be-constructed" id="toc-what-remains-to-be-constructed" class="nav-link" data-scroll-target="#what-remains-to-be-constructed"><span class="header-section-number">12</span> The remaining open problem</a>
+  <ul class="collapse">
+  <li><a href="#source-and-further-reading" id="toc-source-and-further-reading" class="nav-link" data-scroll-target="#source-and-further-reading">Source and further reading</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="four-edges-and-the-least-reeb-period.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">A Four-Edge Reduction of the Weinstein Conjecture for Strongly Fillable Contact Five-Manifolds</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="weinstein-macros">
+<p><span class="math display">\[\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\dist}{dist}\]</span></p>
+</div>
+<!-- Render the printable explanation with `quarto render four-edges-and-the-least-reeb-period.qmd --to pdf`.
+     All ten figures are drawn in TikZ within this source.
+     Sources for the discovery account (paths from the repository root)
+     notes/strong-filling-diagonal-disk-energy.md (97d38384)
+     speculative/general/a-connected-set-of-returns-across-every-large-annulus.md (eeab663d)
+     speculative/general/closing-from-an-approximate-shift-on-four-edges.md (496b2453)
+     notes/four-edges-research-agenda.md (451d0f0c)
+     REVIEWS/four-edge-reduction-adversarial-review.md (0a70f211)
+     The source manuscript is the 21 December edition at 66396f03. -->
+<p><strong>Abstract.</strong> For a prescribed contact form on a strongly fillable five-manifold, we use pairs of points on the same Reeb trajectory to associate four Lagrangian faces to a rectangle of width <span class="math inline">\(w\)</span> and height <span class="math inline">\(h\)</span>. When the rectangle embeds, the union of the faces has displacement energy <span class="math inline">\(wh\)</span>. At fixed width the supremum of these energies, divided by <span class="math inline">\(w\)</span>, is the least Reeb period. I explain the proof of this identity and how to obtain a period from an intersection at the displacement threshold.</p>
+<section id="what-counts-as-a-return" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Reeb orbits and the Weinstein conjecture</h1>
+<p>Let <span class="math inline">\(Y\)</span> be a closed connected five-manifold with a contact form <span class="math inline">\(\alpha\)</span>, i.e., a one-form for which <span class="math inline">\(\alpha\wedge(\dd\alpha)^2\)</span> is nowhere zero. The <strong>Reeb vector field</strong> <span class="math inline">\(R\)</span> is determined by the equations <span class="math display">\[
+\alpha(R)=1,\qquad \dd\alpha(R,V)=0\quad\text{for every }V
+\]</span> and we write <span class="math inline">\(\phi^s\)</span> for its flow. A point <span class="math inline">\(y\)</span> lies on a closed Reeb orbit if <span class="math inline">\(\phi^T y=y\)</span> for some <span class="math inline">\(T&gt;0\)</span>. We define the least Reeb period by <span class="math display">\[
+S_\alpha=\inf\{T&gt;0\mid \phi^T y=y\text{ for some }y\in Y\},
+\qquad \inf\varnothing=+\infty .
+\]</span> Since <span class="math inline">\(R\)</span> is nowhere zero, a finite cover by flow boxes gives a positive lower bound on periods. If <span class="math inline">\(S_\alpha\)</span> is finite, it is therefore attained by compactness.</p>
+<blockquote class="blockquote">
+<p><strong>The Weinstein conjecture in this setting.</strong> If the contact structure <span class="math inline">\(\xi=\ker\alpha\)</span> on <span class="math inline">\(Y\)</span> admits a strong symplectic filling, then every positive contact form defining <span class="math inline">\(\xi\)</span> has a closed orbit.</p>
+</blockquote>
+<p>In dimension three the conjecture was proved by Taubes without a filling assumption. <a href="https://arxiv.org/abs/math/0611007">Taubes’s proof</a></p>
+<p>In dimension five we fix the contact form <span class="math inline">\(\alpha\)</span> from the outset. Observe that replacing <span class="math inline">\(\alpha\)</span> by <span class="math inline">\(f\alpha\)</span> for <span class="math inline">\(f&gt;0\)</span> preserves the contact structure <span class="math inline">\(\xi\)</span> and can change the Reeb trajectories. The period we seek is a period of the flow of the original form.</p>
+<p>We would like to obtain a closed orbit as a limit of approximate returns. This requires some care with the return times. The error <span class="math inline">\(\dist(\phi^T y,y)\)</span> tends to zero as <span class="math inline">\(T\)</span> tends to zero for every <span class="math inline">\(y\)</span>, and recurrence can give errors tending to zero along times tending to infinity. To use compactness, we need return times in a fixed compact subinterval of <span class="math inline">\((0,\infty)\)</span>. The approach I consider here is to bound these times using pairs of points on a single trajectory.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="two-travel-times-for-one-pair" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> A period from two time labels</h1>
+<p>Consider the family of ordered pairs <span class="math inline">\((y,\phi^s y)\)</span> for <span class="math inline">\(s\in[0,3]\)</span>. Suppose a motion of this family sends an input with time label <span class="math inline">\(s\)</span> to an output <span class="math inline">\((u,v)\)</span> which again belongs to the family. We then have <span class="math inline">\(v=\phi^{s'}u\)</span> for some <span class="math inline">\(s'\in[0,3]\)</span>.</p>
+<p>Suppose that the motion also gives <span class="math inline">\(v=\phi^{s+4}u\)</span>. Since both relations concern the same ordered pair, the flow law gives <span class="math inline">\(\phi^{s+4-s'}v=v\)</span>. For instance, if <span class="math inline">\(s=1\)</span> and <span class="math inline">\(s'=2\)</span>, we obtain a period of <span class="math inline">\(3\)</span>.</p>
+<div id="fig-readings" class="weinstein-figure">
+<p><img src="assets/weinstein/readings.svg" class="img-fluid" alt="An input with s=1 returns with s'=2. Starting at u, the flow reaches v at times 2 and 5. Their difference is a period of v, possibly a multiple of its least period."></p>
+<div class="weinstein-caption">
+<p>Figure 1: An input with <span class="math inline">\(s=1\)</span> returns with <span class="math inline">\(s'=2\)</span>. Starting at <span class="math inline">\(u\)</span>, the flow reaches <span class="math inline">\(v\)</span> at times <span class="math inline">\(2\)</span> and <span class="math inline">\(5\)</span>. Their difference is a period of <span class="math inline">\(v\)</span>, possibly a multiple of its least period.</p>
+</div>
+</div>
+<p>For a general interval <span class="math inline">\([c,c+h]\)</span> choose a shift <span class="math inline">\(d&gt;h\)</span>. The same calculation gives <span class="math display">\[
+v=\phi^{s'}u=\phi^{s+d}u
+\quad\Longrightarrow\quad
+\phi^T v=v,\qquad T=d+s-s'\in[d-h,d+h].
+\]</span> Observe that the bound is independent of the time origin <span class="math inline">\(c\)</span>. The first entry <span class="math inline">\(u\)</span> can be far from the original point <span class="math inline">\(y\)</span>. What matters is that the two times relate the same pair <span class="math inline">\((u,v)\)</span>. If we have <span class="math inline">\(\phi^{t_1}u_1=v\)</span> and <span class="math inline">\(\phi^{t_2}u_2=v\)</span> for different starting points, the flow law gives a relation between <span class="math inline">\(u_1\)</span> and <span class="math inline">\(u_2\)</span>.</p>
+<p>We may also allow an error in the relation imposed by the motion. Suppose <span class="math inline">\(z=\phi^{s+d}u\)</span> is close to <span class="math inline">\(v\)</span> and the return still gives <span class="math inline">\(v=\phi^{s'}u\)</span>. For any Riemannian metric we have <span class="math display">\[
+  \dist(z,v)=\dist(\phi^{s+d}u,v)=\dist(\phi^T v,v).
+\]</span> Consider a sequence of such pairs with errors tending to zero and <span class="math inline">\(0&lt;\tau\le T_j\le B&lt;\infty\)</span>. By compactness, a subsequence of <span class="math inline">\((v_j,T_j)\)</span> converges in <span class="math inline">\(Y\times[\tau,B]\)</span> to some <span class="math inline">\((v_*,T_*)\)</span> with <span class="math inline">\(\phi^{T_*}v_*=v_*\)</span> and <span class="math inline">\(T_*&gt;0\)</span>. We may choose the returning pair independently at each stage. In the example above we can take <span class="math inline">\(\tau=1\)</span> and <span class="math inline">\(B=7\)</span> for all choices of labels.</p>
+<p>There are two problems to address. How do we ensure that the image of the family meets the family? And when <span class="math inline">\(h\)</span> approaches <span class="math inline">\(d\)</span>, how do we obtain a positive lower bound on <span class="math inline">\(T\)</span>?</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="how-the-starting-point-disappears-from-the-area" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> The four Lagrangian faces</h1>
+<p>A <strong>strong filling</strong> is a compact symplectic six-manifold with boundary <span class="math inline">\(Y\)</span> and a collar on which the symplectic form is <span class="math inline">\(\dd(\rho\beta)\)</span>. Here <span class="math inline">\(\beta\)</span> is a positive defining form for <span class="math inline">\(\xi\)</span> and <span class="math inline">\(\rho\)</span> increases outwards to <span class="math inline">\(1\)</span> at the boundary. We complete the filling by extending the collar to infinity. Writing <span class="math inline">\(\alpha=f\beta\)</span> with <span class="math inline">\(f&gt;0\)</span> and setting <span class="math inline">\(\rho=rf(y)\)</span> gives the primitive <span class="math inline">\(r\alpha\)</span> in the new coordinates. By compactness of <span class="math inline">\(Y\)</span>, these coordinates are defined for all sufficiently large <span class="math inline">\(r\)</span>.</p>
+<p>Let <span class="math inline">\(X_0,X_1\)</span> be two completed fillings, possibly two copies of the same filling. On <span class="math inline">\(P=X_0^-\times X_1\)</span> we reverse the symplectic form on the first factor. On the product of the ends the symplectic form is <span class="math inline">\(\Omega=\dd\lambda\)</span>. We use the primitive <span class="math inline">\(\lambda\)</span> and the parametrization <span class="math inline">\(j\)</span> given by <span class="math display">\[
+\lambda=-r_0\alpha_0+r_1\alpha_1,\qquad
+j(r,s,y)=\big((r,y),(r,\phi^s y)\big).
+\]</span> Here <span class="math inline">\(\alpha_i\)</span> is the copy of <span class="math inline">\(\alpha\)</span> in factor <span class="math inline">\(i\)</span>. By Cartan’s formula, <span class="math inline">\(\mathcal L_R\alpha=\iota_R\dd\alpha+\dd(\alpha(R))=0\)</span>. Since the flow preserves <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\alpha(R)=1\)</span>, the map <span class="math inline">\((s,y)\mapsto\phi^s y\)</span> pulls back <span class="math inline">\(\alpha\)</span> to <span class="math inline">\(\alpha+\dd s\)</span>. In the signed product the two terms involving <span class="math inline">\(\alpha\)</span> cancel, giving <span class="math display">\[
+j^*\lambda=-r\alpha+r(\alpha+\dd s)=r\,\dd s,\qquad
+j^*\Omega=\dd r\wedge\dd s .
+\]</span></p>
+<div id="fig-labels" class="weinstein-figure">
+<p><img src="assets/weinstein/labels.svg" class="img-fluid" alt="The rectangle records radius and time. The point y drops out of the area calculation but is still the first point in each ordered pair. Varying one edge parameter and y gives a six-dimensional face."></p>
+<div class="weinstein-caption">
+<p>Figure 2: The rectangle records radius and time. The point <span class="math inline">\(y\)</span> drops out of the area calculation but is still the first point in each ordered pair. Varying one edge parameter and <span class="math inline">\(y\)</span> gives a six-dimensional face.</p>
+</div>
+</div>
+<p>Fix a rectangle <span class="math inline">\(Q_h=[a,b]\times[c,c+h]\)</span> in the common end coordinates, let <span class="math inline">\(w=b-a\)</span>, and set <span class="math inline">\(K_h=j(\partial Q_h\times Y)\)</span>. On each edge either <span class="math inline">\(\dd r\)</span> or <span class="math inline">\(\dd s\)</span> vanishes, so the restriction of the symplectic form to the corresponding face is zero. Since each face has half the dimension of <span class="math inline">\(P\)</span>, it is Lagrangian wherever it is embedded.</p>
+<p>For example, the face at <span class="math inline">\(s=c\)</span> has fixed time and variable radius. On the face at <span class="math inline">\(r=a\)</span>, the radius is fixed and the second point runs through the time interval. At a corner both descriptions give the same copy of <span class="math inline">\(Y\)</span>.</p>
+<p>The first factor of <span class="math inline">\(j\)</span> determines <span class="math inline">\(r\)</span> and <span class="math inline">\(y\)</span>. Thus two distinct labels for the same point give <span class="math inline">\(\phi^{s_2-s_1}y=y\)</span> with <span class="math inline">\(0&lt;s_2-s_1\le h\)</span>. Conversely, if <span class="math inline">\(h\ge S_\alpha\)</span> a shortest orbit gives two labels for the same point on the edge <span class="math inline">\(r=a\)</span>. It follows that the parametrization of <span class="math inline">\(K_h\)</span> is embedded precisely for <span class="math inline">\(0&lt;h&lt;S_\alpha\)</span>.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="how-an-oval-became-four-edges" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> The smooth Lagrangian suspension</h1>
+<p>The construction in the notes of 4 December 2026 used a smooth curve in the parameter plane. Following Mohnke’s construction for Reeb chords, take a disk <span class="math inline">\(D\)</span> with smooth boundary inside a rectangle of height <span class="math inline">\(h&lt;S_\alpha\)</span>. We obtain a closed Lagrangian, called a <strong>suspension</strong>, by setting <span class="math display">\[
+L_D=j(\partial D\times Y).
+\]</span> We seek to compare the area <span class="math inline">\(|D|\)</span> with the cost of displacing <span class="math inline">\(L_D\)</span>. Let <span class="math inline">\(K\)</span> be a compact set and consider a Hamiltonian motion <span class="math inline">\(F_t\)</span> on a neighbourhood of <span class="math inline">\(K\)</span>, starting at the inclusion. We take its generator <span class="math inline">\(H_t\)</span> with the convention <span class="math inline">\(\iota_{X_{H_t}}\Omega=-\dd H_t\)</span> and define the <strong>cost</strong> of the motion by <span class="math display">\[
+E(F,K)=\int_0^1\left(\max_{F_tK} H_t-\min_{F_tK}H_t\right)\dd t .
+\]</span> The generator is part of the data of the motion. Here <span class="math inline">\(t\)</span> is the Hamiltonian time and <span class="math inline">\(s\)</span> is the time of the Reeb flow used to parametrize the pairs. We say that <span class="math inline">\(F\)</span> <strong>displaces</strong> <span class="math inline">\(K\)</span> if <span class="math inline">\(F_1K\cap K=\varnothing\)</span>.</p>
+<div id="fig-ovals" class="weinstein-figure">
+<p><img src="assets/weinstein/ovals.svg" class="img-fluid" alt="The limit retains a whole initial time edge, drawn in rust. A return of very short duration must start close to this edge. The two constant-radius edges allow inputs arbitrarily close to it."></p>
+<div class="weinstein-caption">
+<p>Figure 3: The limit retains a whole initial time edge, drawn in rust. A return of very short duration must start close to this edge. The two constant-radius edges allow inputs arbitrarily close to it.</p>
+</div>
+</div>
+<p>An early approach was to seek a single motion which displaced all pairs of equal radius in a given band. Such a motion would displace every suspension in the band, irrespective of its time interval. On 20 December we restricted the problem to pairs on a single trajectory with time labels in a fixed interval. The areas of the smooth disks approach <span class="math inline">\(wh\)</span> from below, which raised the question of whether a motion of cost exactly <span class="math inline">\(wh\)</span> could displace <span class="math inline">\(K_h\)</span>.</p>
+<p>For an embedded rectangle, there must be an intersection at this cost. This gives a way to obtain a returning pair to which we can apply the argument of Section 2.</p>
+<p>The four faces form a <strong>Lagrangian tetragon</strong>, in the terminology of Entov and Polterovich. Their interlinking results concern trajectories connecting two opposite faces for Hamiltonians which separate the other two. Here we consider an intersection of the union of all four faces with its final image. The input and output may belong to any faces, including the same one.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="what-a-holomorphic-disk-can-cost" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> The area of holomorphic disks</h1>
+<p>The main analytic estimate is Lemma 5.1 of the manuscript. When <span class="math inline">\(h&lt;S_\alpha\)</span>, every compactly supported Hamiltonian which displaces <span class="math inline">\(L_D\)</span> has global Hofer length at least <span class="math inline">\(A=|D|\)</span>. Here the <strong>global Hofer length</strong> is the integral of the oscillation of <span class="math inline">\(H_t\)</span> on all of <span class="math inline">\(P\)</span>. To establish the estimate we first study the areas of holomorphic disks with boundary on <span class="math inline">\(L_D\)</span>.</p>
+<p>Let <span class="math inline">\(J\)</span> be an <span class="math inline">\(\Omega\)</span>-compatible almost complex structure and let <span class="math inline">\(u\)</span> be a <span class="math inline">\(J\)</span>-holomorphic disk, i.e., a map satisfying <span class="math inline">\(du\circ i=J\circ du\)</span>, where <span class="math inline">\(i\)</span> is the standard complex structure on the disk. Take its boundary on <span class="math inline">\(L_D\)</span> and suppose its image lies in the product of the ends. Project the boundary to <span class="math inline">\(\partial D\)</span>. If the resulting loop has winding number <span class="math inline">\(k\)</span>, Stokes’ theorem gives <span class="math display">\[
+  \int u^*\Omega=\int_{\partial\mathbb D}u^*\lambda
+        =k\int_{\partial D}r\,\dd s=kA .
+\]</span> The last equality is the planar area formula <span class="math inline">\(\int_{\partial D}r\,\dd s=|D|\)</span>. A nonconstant disk has positive area and hence <span class="math inline">\(k\ge 1\)</span>. This computation uses the primitive on the entire image of <span class="math inline">\(u\)</span>. For a general strong filling we must account for disks which leave the ends.</p>
+<div id="fig-shell" class="weinstein-figure">
+<p><img src="assets/weinstein/shell.svg" class="img-fluid" alt="One filling factor. A projected disk reaching below M from a boundary above 2M crosses the shaded shell. The curves indicate the radial extent of two possible projections."></p>
+<div class="weinstein-caption">
+<p>Figure 4: One filling factor. A projected disk reaching below <span class="math inline">\(M\)</span> from a boundary above <span class="math inline">\(2M\)</span> crosses the shaded shell. The curves indicate the radial extent of two possible projections.</p>
+</div>
+</div>
+<p>We translate both radii outwards by <span class="math inline">\(\rho\)</span>. On the suspension the primitive changes by the exact term <span class="math inline">\(\rho\,\dd s\)</span>. Indeed, contraction of <span class="math inline">\(\Omega\)</span> with the translation vector field pulls back to <span class="math inline">\(\dd s\)</span>. Thus the Hamiltonian <span class="math inline">\(-s\)</span> on the suspension produces the same normal motion. We extend it near the moving Lagrangian and cut it off. Conjugation by the resulting Hamiltonian diffeomorphism preserves Hofer lengths and hence displacement energy.</p>
+<p>Choose a split almost complex structure which is cylindrical far out in each factor. Rescaling <span class="math inline">\(M\le r_i\le 2M\)</span> to <span class="math inline">\(1\le r_i\le 2\)</span> preserves this structure and divides areas by <span class="math inline">\(M\)</span>. By monotonicity, a disk projection crossing the rescaled shell has area at least some fixed <span class="math inline">\(\kappa&gt;0\)</span>. The two projected areas add after conjugating the first projection to account for the reversed sign. We choose <span class="math inline">\(\kappa M&gt;A\)</span> and translate <span class="math inline">\(L_D\)</span> above <span class="math inline">\(2M\)</span>. A disk of area less than <span class="math inline">\(A\)</span> must then stay in the ends, where the winding calculation forces it to be constant.</p>
+<p>For exact fillings with the specified primitives at infinity, the Stokes calculation applies globally after translation and Chekanov’s displacement inequality gives the bound. For general strong fillings we must also account for holomorphic spheres of area less than <span class="math inline">\(A\)</span>.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="where-dimension-five-enters" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Compactness in dimension five</h1>
+<p>Suppose a Hamiltonian of Hofer length <span class="math inline">\(l&lt;A\)</span> displaces the translated suspension. In Appendix A we consider disks in the zero relative class with a boundary marked point mapped to a fixed point <span class="math inline">\(p_*\)</span> on the suspension. A parameter <span class="math inline">\(q\in[0,1]\)</span> scales the Hamiltonian term in the disk equation.</p>
+<p>The symplectic area vanishes, so the energy comes from cutting off the Hamiltonian along a strip. The increasing cutoff contributes at most the integral of the maximum of the Hamiltonian, and the decreasing cutoff at most minus the integral of its minimum. Allowing a small perturbation gives <span class="math inline">\(ql+\epsilon&lt;A\)</span>.</p>
+<p>At <span class="math inline">\(q=0\)</span> the only solution is the constant disk at <span class="math inline">\(p_*\)</span>. At <span class="math inline">\(q=1\)</span>, pulling back by the motion gives paths between disjoint compact sets, with a uniform positive energy cost on each slice. A sufficiently long strip violates the energy bound, so there are no solutions at <span class="math inline">\(q=1\)</span>.</p>
+<p>On a fixed disk in the zero relative class the Fredholm index is six. The constraint at <span class="math inline">\(p_*\)</span> removes six dimensions and varying <span class="math inline">\(q\)</span> adds one. The regular constant disk gives one boundary point of a one-dimensional moduli space. If we can rule out <em>bubbling</em>, compactness requires an even number of boundary points.</p>
+<div id="fig-bubbles" class="weinstein-figure">
+<p><img src="assets/weinstein/bubbles.svg" class="img-fluid" alt="The two rust points have to map to the same point in the twelve-dimensional product. For total sphere Chern number zero, a transverse incidence would have negative dimension."></p>
+<div class="weinstein-caption">
+<p>Figure 5: The two rust points have to map to the same point in the twelve-dimensional product. For total sphere Chern number zero, a transverse incidence would have negative dimension.</p>
+</div>
+</div>
+<p>The principal disk energy plus the bubble areas is at most <span class="math inline">\(l+\epsilon&lt;A\)</span>. Section 5 excludes nonconstant disk bubbles. The maximum principle confines the family to a compact region and keeps nonconstant spheres away from the translated boundary.</p>
+<p>In a six-dimensional filling a simple sphere of Chern number <span class="math inline">\(m\)</span> has unmarked expected dimension <span class="math inline">\(2m\)</span>. Generic structures on the factors exclude negative Chern numbers. For positive total sphere Chern number <span class="math inline">\(m\)</span>, the unmarked principal disk family has expected dimension <span class="math inline">\(1-2m&lt;0\)</span>.</p>
+<p>If the total Chern number is zero, every nonconstant projection has Chern number zero. The simple spheres are isolated and their multiple covers have the same images. A nonconstant projection thus confines the possible attachment points to a countable union of images of dimension at most eight, two from the sphere and six from the other factor. We perturb the disk equation with the split structure fixed to achieve transversality. The disk family with one interior mark has dimension three, so <span class="math inline">\(3+8&lt;12\)</span> excludes the incidence. This count uses the dimensions of the two fillings. The disk area calculation holds in any contact dimension. With bubbling excluded we obtain a compact one-manifold with one boundary point, a contradiction.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="the-price-of-moving-all-four-faces" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> The displacement threshold for the four faces</h1>
+<p>Let <span class="math inline">\(h&lt;S_\alpha\)</span> and suppose that <span class="math inline">\(F\)</span> displaces <span class="math inline">\(K_h\)</span> at cost <span class="math inline">\(E\)</span>. Since <span class="math inline">\(F_1K_h\)</span> and <span class="math inline">\(K_h\)</span> are compact and disjoint, the same motion displaces <span class="math inline">\(L_{D_i}\)</span> for all sufficiently close inner roundings <span class="math inline">\(D_i\)</span> of the rectangle.</p>
+<p>To apply Lemma 5.1, we need a bound on global Hofer length in terms of the oscillation on the moving faces. At each time subtract the midpoint of the maximum and minimum of <span class="math inline">\(H_t\)</span> on <span class="math inline">\(F_tK_h\)</span>, smoothing this time-dependent constant as needed. Multiply by a cutoff equal to one near the path of the faces. The modified Hamiltonian generates the same motion near <span class="math inline">\(K_h\)</span>. For any prescribed <span class="math inline">\(\eta&gt;0\)</span>, the smoothing and cutoff can be chosen so that the global Hofer length is at most <span class="math inline">\(E+\eta\)</span>. Lemma 5.1 gives <span class="math display">\[
+|D_i|\le E+\eta,\qquad |D_i|\longrightarrow wh,
+\qquad\text{hence}\qquad E\ge wh .
+\]</span></p>
+<div id="fig-threshold" class="weinstein-figure">
+<p><img src="assets/weinstein/threshold.svg" class="img-fluid" alt="Radial translation is especially transparent in the parameter plane. The proof that equality forces an intersection applies even to motions that leave this plane."></p>
+<div class="weinstein-caption">
+<p>Figure 6: Radial translation is especially transparent in the parameter plane. The proof that equality forces an intersection applies even to motions that leave this plane.</p>
+</div>
+</div>
+<p>We can strengthen the lower bound to a strict inequality for any displacing motion. Suppose the cost is exactly <span class="math inline">\(wh\)</span>, and consider the first time at which the accumulated cost reaches this value. On the remaining interval <span class="math inline">\(H_t\)</span> is constant on the moving faces. Its vector field is therefore symplectically orthogonal to each face and, by the Lagrangian condition, tangent to it. At a corner the field is tangent to both incident faces. The remaining motion only reparametrizes their union, so displacement already holds at the first time when the cost reaches <span class="math inline">\(wh\)</span>. By compactness the sets are disjoint a little earlier, in contradiction with the lower bound.</p>
+<p>To see that the lower bound is sharp, translate the radius by <span class="math inline">\(w+\rho\)</span> for <span class="math inline">\(\rho&gt;0\)</span>. On a slightly enlarged embedded rectangle take <span class="math inline">\(H=-(w+\rho)(s-c-h/2)\)</span>. The form <span class="math inline">\(\dd r\wedge\dd s\)</span> gives radial velocity <span class="math inline">\(w+\rho\)</span>. The differential of the generator annihilates the <span class="math inline">\(Y\)</span>-directions, so we can extend the generator off the parametrized family and retain this velocity there. Its oscillation is <span class="math inline">\((w+\rho)h\)</span>, which tends to <span class="math inline">\(wh\)</span> as <span class="math inline">\(\rho\)</span> tends to zero.</p>
+<p>Together with the embedding criterion of Section 3, this gives the following alternative.</p>
+<blockquote class="blockquote">
+<p><strong>Consequence of Theorem 5.2.</strong> A motion with <span class="math inline">\(E(F,K_h)\le wh\)</span> gives either <span class="math inline">\(S_\alpha\le h\)</span> or a point in <span class="math inline">\(F_1K_h\cap K_h\)</span>. In the second case the returning input and its image may be distinct points.</p>
+</blockquote>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="reading-a-period-from-an-energy-graph" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> The least period as a supremum</h1>
+<p>Let <span class="math inline">\(e_P(K)\)</span> denote the displacement energy of <span class="math inline">\(K\)</span>, i.e., the infimum of the global Hofer lengths of Hamiltonians displacing it. Restricting to the moving set gives at most the global oscillation, and the cutoff argument in Section 7 gives the opposite inequality for the infima. Thus Theorem 5.2 gives <span class="math display">\[
+                     e_P(K_h)=wh\qquad (0&lt;h&lt;S_\alpha).
+\]</span> We now fix the contact form, the fillings, the time origin and the radial band, and vary the height <span class="math inline">\(h\)</span>.</p>
+<div id="fig-energy" class="weinstein-figure">
+<p><img src="assets/weinstein/energy.svg" class="img-fluid" alt="Only embedded rectangles enter the graph. The open circle marks the first height at which two labels coincide. No value is asserted there by the straight-line formula."></p>
+<div class="weinstein-caption">
+<p>Figure 7: Only embedded rectangles enter the graph. The open circle marks the first height at which two labels coincide. No value is asserted there by the straight-line formula.</p>
+</div>
+</div>
+<p>By Section 3, the embedded heights form the interval <span class="math inline">\((0,S_\alpha)\)</span>. Taking the supremum over this interval gives Corollary 5.3 of the manuscript, <span class="math display">\[
+\boxed{\displaystyle
+   S_\alpha=\frac1w
+       \sup_{\;h&gt;0\,:\ j|_{\partial Q_h\times Y}\ \text{embedded}}
+             e_P(K_h).}
+\]</span></p>
+<p>The definition of <span class="math inline">\(e_P\)</span> allows Hamiltonians which pass through the interiors of the fillings. The formula shows that at fixed width the supremum is determined by the prescribed form alone. Changing the width scales all the energies on the embedded interval by the same factor.</p>
+<p>Thus a uniform upper bound <span class="math inline">\(C\)</span> on the cost of displacing <span class="math inline">\(K_h\)</span> for every embedded height gives <span class="math inline">\(S_\alpha\le C/w\)</span>. We may choose a different motion for each <span class="math inline">\(h\)</span>. Conversely, if <span class="math inline">\(S_\alpha\)</span> is finite, the bound <span class="math inline">\(C=wS_\alpha\)</span> can be realized by actual displacing motions at each embedded height. Indeed, for each <span class="math inline">\(h&lt;S_\alpha\)</span> we can choose <span class="math inline">\(\rho&gt;0\)</span> so that <span class="math inline">\((w+\rho)h&lt;wS_\alpha\)</span>. The permissible extra translation tends to zero as <span class="math inline">\(h\)</span> approaches <span class="math inline">\(S_\alpha\)</span>.</p>
+<p>The next argument uses the intersection forced at cost <span class="math inline">\(wh\)</span> to obtain a bound on the period from the endpoints of the motion.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="the-small-strip-where-time-can-disappear" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> The signed lag near the initial time face</h1>
+<p>Fix <span class="math inline">\(d&gt;0\)</span> and take <span class="math inline">\(0&lt;h&lt;d\)</span>. We want a condition on the motion which guarantees a positive lower bound on <span class="math inline">\(T=d+s-s'\)</span> for any return given by Theorem 5.2. The condition must be stated in terms of inputs we can identify without knowing the returning pair.</p>
+<p>Take a Riemannian metric <span class="math inline">\(g\)</span> with <span class="math inline">\(g(R,\cdot)=\alpha\)</span>, so that <span class="math inline">\(R\)</span> is a unit vector field perpendicular to the contact planes. Call an input <span class="math inline">\((r,s,y)\)</span> on the four edges <strong>eligible</strong> if its output has the form <span class="math inline">\(((r',u),(r',v))\)</span> with <span class="math inline">\(a\le r'\le b\)</span>. Define <span class="math inline">\(z=\phi^{s+d}u\)</span> and let <span class="math inline">\(\varepsilon\)</span> be the supremum of <span class="math inline">\(\dist_g(v,z)\)</span> over eligible inputs, or zero if the eligible set is empty. Any return is eligible and satisfies <span class="math inline">\(v=\phi^{s'}u\)</span>. Writing <span class="math inline">\(x=s-c\)</span>, <span class="math inline">\(q=c+h-s'\)</span> and <span class="math inline">\(\delta=d-h\)</span>, we have <span class="math display">\[
+             z=\phi^T v,\qquad T=\delta+x+q .
+\]</span></p>
+<div id="fig-strip" class="weinstein-figure">
+<p><img src="assets/weinstein/strip.svg" class="img-fluid" alt="When \varepsilon>\delta, a sufficiently short return must lie in the triangle on the right. To test its possible input we need only the projection onto the x-axis. The output time s' can remain unknown."></p>
+<div class="weinstein-caption">
+<p>Figure 8: When <span class="math inline">\(\varepsilon&gt;\delta\)</span>, a sufficiently short return must lie in the triangle on the right. To test its possible input we need only the projection onto the <span class="math inline">\(x\)</span>-axis. The output time <span class="math inline">\(s'\)</span> can remain unknown.</p>
+</div>
+</div>
+<p>The Reeb trajectories are geodesics for this metric since <span class="math inline">\(g(\nabla_R R,V)=\dd\alpha(R,V)=0\)</span>. For nearby endpoints define the <strong>signed lag</strong> by <span class="math inline">\(\ell(v,z)=\alpha_v(\exp_v^{-1}z)\)</span>. Choose a fixed positive number smaller than the injectivity radius. If <span class="math inline">\(T\)</span> is below this number, the Reeb arc from <span class="math inline">\(v\)</span> to <span class="math inline">\(\phi^T v\)</span> is the minimizing geodesic, and we have <span class="math display">\[
+              \delta+x\le T=\ell(v,z)=\dist_g(v,z)\le\varepsilon .
+\]</span> Consequently we can exclude all such short returns by requiring the following implication on eligible inputs. <span class="math display">\[
+  0\le x\le\varepsilon-\delta
+      \quad\Longrightarrow\quad \ell(v,z)&lt;\delta+x .
+\]</span> The signed estimate is confined to the strip next to the initial time face. In taking a limit we still require the distance error to tend uniformly to zero on all eligible inputs.</p>
+<p>If <span class="math inline">\(\varepsilon&lt;\delta\)</span>, the strip is empty. If we have only <span class="math inline">\(\ell\le\delta\)</span> on the strip, a short return forces <span class="math inline">\(x=q=0\)</span>. In this case we can exclude it by requiring the image of the entire initial time face, including its interior, to be disjoint from the final time face.</p>
+<p>In the first version of the argument on 20 December 2026, we required a signed bound on every eligible pair. The decomposition <span class="math inline">\(T=\delta+x+q\)</span> shows why the initial strip suffices. The transverse component of the error can be large relative to <span class="math inline">\(\delta\)</span> provided that the total error tends to zero and the signed estimate holds.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="two-motions-with-the-same-error" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> The fixed-shift criterion and the Hopf flow</h1>
+<p>Fix <span class="math inline">\(d\)</span> and <span class="math inline">\(g\)</span>, and consider a sequence of motions with <span class="math inline">\(0&lt;h_j&lt;d\)</span>, costs at most <span class="math inline">\(w_jh_j\)</span> and <span class="math inline">\(\varepsilon_j\to0\)</span>. Assume that the strict signed estimate of Section 9 holds for all sufficiently large <span class="math inline">\(j\)</span>. If <span class="math inline">\(S_\alpha\le h_j\)</span> for any <span class="math inline">\(j\)</span>, then <span class="math inline">\(S_\alpha&lt;d\)</span> and the desired conclusion follows. Otherwise Theorem 5.2 gives a return at each stage. The signed estimate gives a uniform <span class="math inline">\(\tau&gt;0\)</span> such that <span class="math inline">\(\tau\le T_j\le d+h_j\)</span> for all sufficiently large <span class="math inline">\(j\)</span>. Choose a subsequence along which <span class="math inline">\(h_j\)</span> tends to its lower limit and apply compactness as in Section 2. We obtain the bound of Theorem 6.2. <span class="math display">\[
+                  \boxed{S_\alpha\le d+\liminf_j h_j\le 2d.}
+\]</span></p>
+<p>We can see the role of the sign explicitly on the unit sphere <span class="math inline">\(S^5\subset\C^3\)</span> with <span class="math inline">\(\alpha=\tfrac12\sum_k(x_k\,\dd y_k-y_k\,\dd x_k)\)</span>. The Reeb flow is the Hopf flow, given by multiplication by <span class="math inline">\(e^{2it}\)</span>, and its least period is <span class="math inline">\(P_0=\pi\)</span>. Take <span class="math inline">\(g\)</span> to be one quarter of the round metric. Then <span class="math inline">\(R\)</span> has unit speed and the injectivity radius is <span class="math inline">\(P_0/2\)</span>. Fix <span class="math inline">\(d=P_0/2\)</span> and take <span class="math inline">\(h=d-\eta\)</span> for small <span class="math inline">\(\eta&gt;0\)</span>.</p>
+<div id="fig-hopf" class="weinstein-figure">
+<p><img src="assets/weinstein/hopf.svg" class="img-fluid" alt="Both endpoints are a distance \eta from their targets. On the right the shortest arc runs backwards, while the positive Reeb arc runs almost once around the circle."></p>
+<div class="weinstein-caption">
+<p>Figure 9: Both endpoints are a distance <span class="math inline">\(\eta\)</span> from their targets. On the right the shortest arc runs backwards, while the positive Reeb arc runs almost once around the circle.</p>
+</div>
+</div>
+<p>Consider the Hamiltonians <span class="math inline">\(\pm hr_1\)</span>, cut off outside the compact paths in the ends. Both fix the first point and move the second by Reeb time <span class="math inline">\(h\)</span> or <span class="math inline">\(-h\)</span>. The cost is <span class="math inline">\(wh\)</span> in both cases and every input is eligible.</p>
+<p>For the forward motion the initial face maps to the final one. At such a return <span class="math inline">\(s=c\)</span>, <span class="math inline">\(s'=c+h\)</span> and <span class="math inline">\(\ell=T=d-h=\eta\)</span>, so the strict inequality fails. For any fixed <span class="math inline">\(d&lt;P_0/2\)</span>, the forward motions as <span class="math inline">\(h\)</span> tends to <span class="math inline">\(d\)</span> give errors tending to zero for a form with <span class="math inline">\(S_\alpha=P_0&gt;2d\)</span>.</p>
+<p>For the backward motion we have <span class="math inline">\(v=\phi^{s-h}u\)</span> for every input, so <span class="math inline">\(z=\phi^{d+h}v=\phi^{-\eta}v\)</span>. In this case the signed lag is <span class="math inline">\(-\eta\)</span> on the eligible set and the strict estimate holds. For example, the final face maps to the initial one with <span class="math inline">\(s=c+h\)</span>, <span class="math inline">\(s'=c\)</span> and <span class="math inline">\(T=P_0-\eta\)</span>. Taking <span class="math inline">\(\eta\)</span> to zero shows that the bound <span class="math inline">\(S_\alpha\le 2d\)</span> is sharp. The choice of <span class="math inline">\(d=P_0/2\)</span> here uses the known period of the Hopf flow.</p>
+<p>The review of 21 December also gives a counterexample to the same bound for a single approximate motion. Take <span class="math inline">\(0&lt;\eta&lt;P_0/6\)</span>, <span class="math inline">\(d=P_0/2-\eta\)</span> and <span class="math inline">\(h=d-\eta\)</span> in the backward motion. Then <span class="math inline">\(z=\phi^{-3\eta}v\)</span>, so the error is <span class="math inline">\(3\eta\)</span> and the signed lag is <span class="math inline">\(-3\eta\)</span>. The strict inequality holds even though <span class="math inline">\(2d&lt;P_0\)</span>. Here decreasing the error changes <span class="math inline">\(d\)</span> at each stage.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="a-closed-orbit-that-displacement-misses" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> The displacement obstruction on the flat torus</h1>
+<p>The unit cosphere bundle of the flat three-torus illustrates the role of the embedding condition in Corollary 5.3. We can write the contact manifold, contact form and Reeb flow as <span class="math display">\[
+Y=(\R^3/\Z^3)\times S^2,\qquad
+\alpha=p\cdot\dd q,\qquad \phi^t(q,p)=(q+tp,p).
+\]</span> A closed orbit requires <span class="math inline">\(tp\)</span> to be an integer vector. Since <span class="math inline">\(|p|=1\)</span>, the least period is one, attained in any coordinate direction. On the cover <span class="math inline">\(\R^3/N\Z^3\)</span> for a positive integer <span class="math inline">\(N\)</span>, the same calculation gives least period <span class="math inline">\(N\)</span>.</p>
+<div id="fig-cover" class="weinstein-figure">
+<p><img src="assets/weinstein/cover.svg" class="img-fluid" alt="One coordinate direction for N=3. A loop downstairs lifts to a path joining different points upstairs. Its third traversal closes. The actual cover triples all three coordinate lengths."></p>
+<div class="weinstein-caption">
+<p>Figure 10: One coordinate direction for <span class="math inline">\(N=3\)</span>. A loop downstairs lifts to a path joining different points upstairs. Its third traversal closes. The actual cover triples all three coordinate lengths.</p>
+</div>
+</div>
+<p>Fix any height <span class="math inline">\(h&gt;0\)</span> and choose an integer <span class="math inline">\(N&gt;h\)</span>. For the standard cotangent disk fillings the cover extends over the fillings. We lift the paths of the Hamiltonian motion starting at the inclusion upstairs. Uniqueness for the reversed paths ensures that the lifted maps are injective. Since the faces upstairs project onto the faces downstairs, pulling back the generator preserves its oscillation on them, even when distinct labels downstairs give the same point.</p>
+<p>A motion displacing the faces downstairs would give a displacing motion upstairs at the same cost. The lifted rectangle is embedded since <span class="math inline">\(h&lt;N\)</span>, so Section 7 requires a cost strictly larger than <span class="math inline">\(wh\)</span>. In particular <span class="math inline">\(e_P(K_h)\ge wh\)</span> for every <span class="math inline">\(h\)</span>. The unrestricted supremum is therefore infinite for this form with <span class="math inline">\(S_\alpha=1\)</span>.</p>
+<p>Proposition 8.2 gives the same displacement obstruction for every pair of strong fillings of this contact manifold. Using a theorem of Bowden, Gironella and Moreno, we show that the inclusion of the boundary induces an isomorphism on fundamental groups. This gives the required extensions of the boundary covers to both fillings.</p>
+<p>Now fix <span class="math inline">\(N&gt;2d\)</span> and consider the fixed-shift criterion. If the lifted errors tended uniformly to zero, the short minimizing segments upstairs would project to minimizing segments downstairs. Eligibility depends only on the radii, and the distances and signed lags would agree for the pulled-back form and metric. The criterion upstairs would give <span class="math inline">\(N\le 2d\)</span>, a contradiction. Thus for some eligible pairs the short segment connecting the endpoints downstairs must lift to a segment ending on a different sheet from the lifted target.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="what-remains-to-be-constructed" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> The remaining open problem</h1>
+<p>We return to the existence question for a prescribed form <span class="math inline">\(\alpha\)</span>. In Open Problem 7.3 I ask whether we can carry out at least one of the following constructions without assuming the existence of a closed Reeb orbit. The choice of construction may depend on <span class="math inline">\(\alpha\)</span>.</p>
+<ol type="1">
+<li>Choose a rectangle of any positive height, allowing repeated labels, and find a Hamiltonian motion of cost at most <span class="math inline">\(wh\)</span> which displaces <span class="math inline">\(K_h\)</span>. Theorem 5.2 gives <span class="math inline">\(S_\alpha\le h\)</span>.</li>
+<li>Fix <span class="math inline">\(d&gt;0\)</span> and an adapted metric <span class="math inline">\(g\)</span>. Find a sequence of rectangles and motions with <span class="math inline">\(0&lt;h_j&lt;d\)</span> and <span class="math inline">\(E_j\le w_jh_j\)</span> whose errors tend uniformly to zero on all eligible inputs. For all sufficiently large <span class="math inline">\(j\)</span>, require the signed estimate of Section 9 or one of the alternatives in Corollary 6.3. This gives <span class="math inline">\(S_\alpha\le 2d\)</span>.</li>
+</ol>
+<p>To see the difficulty in the second construction, consider <span class="math inline">\(H=d r_1\)</span>, which advances the point on the second end by time <span class="math inline">\(d\)</span>. It gives the prescribed shift at cost <span class="math inline">\(wd&gt;wh\)</span>. Using <span class="math inline">\(H=hr_1\)</span> gives cost <span class="math inline">\(wh\)</span>, and the initial face maps to the final one. As <span class="math inline">\(h\)</span> tends to <span class="math inline">\(d\)</span> this produces precisely the short returns we need to exclude. We need the cost bound and the condition on the endpoints for the same motion.</p>
+<p>The flat cosphere example shows that the first construction can fail at every height even for a form with a closed Reeb orbit. The second construction allows an intersection and seeks enough control of the endpoints to deduce a period. For a general prescribed form, constructing motions satisfying either alternative remains open.</p>
+<section id="source-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="source-and-further-reading">Source and further reading</h2>
+<p>The numbered results are from Wolfgang Schmaltz, <em>A Four-Edge Reduction of the Weinstein Conjecture for Strongly Fillable Contact Five-Manifolds</em>, 21 December 2026. Sections 5–8 give the reduction, and Appendix A contains the disk argument. <a href="a-four-edge-reduction-of-the-weinstein-conjecture-for-strongly-fillable-contact-five-manifolds.pdf">Download the manuscript (PDF)</a></p>
+<p>I directed the investigation and chose to treat the four-edge argument separately. OpenAI Codex agents developed and tested arguments and drafted both texts. This account draws on the December research notes and the adversarial review of 21 December. The agents used Python to check finite examples of the time inequalities and the signs of the Hopf shifts. Independent mathematical review of the manuscript is pending.</p>
+<ul>
+<li>Mohnke’s suspension construction and the Lagrangian tetragons of Entov and Polterovich provide the geometric background. <a href="https://arxiv.org/abs/math/0008014">Holomorphic disks and the chord conjecture</a>, <a href="https://arxiv.org/abs/1510.01748">Lagrangian tetragons and instabilities in Hamiltonian dynamics</a>.</li>
+<li>For displacement energy and disk compactness, see the work of Chekanov and of Frauenfelder and Zehmisch. <a href="https://doi.org/10.1215/S0012-7094-98-09506-0">Lagrangian intersections, symplectic energy, and areas of holomorphic curves</a>, <a href="https://arxiv.org/abs/1403.6139">Gromov compactness for holomorphic discs</a>.</li>
+<li>The result on fillings used for the covering argument is Theorem B of Bowden, Gironella and Moreno. <a href="https://arxiv.org/abs/1908.05749">Bourgeois contact structures</a>.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/wolfgangschmaltz\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
