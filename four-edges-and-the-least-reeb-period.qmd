@@ -103,9 +103,6 @@ $w$, is the least Reeb period. I explain the proof of this identity
 and how to obtain a period from an intersection at the displacement
 threshold.
 
-The graduate lecture notes include exercises, solutions, and an analytic
-supplement. [Download the lecture notes (PDF)](four-edge-reduction-lecture-notes.pdf)
-
 # Reeb orbits and the Weinstein conjecture {#what-counts-as-a-return}
 
 Let $Y$ be a closed connected five-manifold with a contact form $\alpha$,
