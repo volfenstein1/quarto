@@ -39,8 +39,6 @@ I worked for years on a proof of the Gromov–Witten axioms, a series of algebra
 In 2019, my research was ultimately successful in solving this problem completely and in full generality.
 <!-- Thanks in part to my own work, there are few interesting and tractable problems that remain in my sphere of mathematical expertise. -->
 
-In 2026, with the use of AI tools, I developed a four-edge reduction of the Weinstein conjecture for strongly fillable contact five-manifolds.
-
 <!-- I wanted to understand the world. -->
 <!-- So in school I took every science class available to me: your standard biology and chemistry courses, and also classical mechanics, astronomy and astrophysics, and then later, electromagnetism, special and general relativity, and quantum mechanics. -->
 
@@ -76,8 +74,6 @@ Justus-Liebig University; Gießen, Germany \
 1 January 2018 - 29 February 2020
 
 ## Papers
-
-A Four-Edge Reduction of the Weinstein Conjecture for Strongly Fillable Contact Five-Manifolds (21 December 2026) — [Manuscript (PDF)](a-four-edge-reduction-of-the-weinstein-conjecture-for-strongly-fillable-contact-five-manifolds.pdf) · [Explained](four-edges-and-the-least-reeb-period.qmd)
 
 [Pseudocycle Gromov--Witten invariants are a strict subset of polyfold Gromov--Witten invariants](https://arxiv.org/abs/2308.14204)
 

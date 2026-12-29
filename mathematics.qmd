@@ -203,10 +203,6 @@ B*{1/2}
 \newcommand{\pr}{\operatorname{pr}}
 :::
 
-::: {.callout-note title="The Weinstein conjecture in dimension five"}
-Read the [explanatory page](four-edges-and-the-least-reeb-period.qmd) or download the [manuscript (PDF, 21 December 2026)](a-four-edge-reduction-of-the-weinstein-conjecture-for-strongly-fillable-contact-five-manifolds.pdf).
-:::
-
 <!-- ## My research accomplishments -->
 
 In 1994, Kontsevich and Manin stated the Gromov--Witten axioms. At the time, it was not possible for them to give a complete proof; the field of Gromov--Witten theory was not yet mature, and it would take years for a mathematically rigorous definition of a Gromov--Witten invariant to develop. In 2017, _polyfold theory_, as developed by Hofer, Wysocki, and Zehnder, was successful in giving a well-defined Gromov--Witten invariant for general symplectic manifolds.

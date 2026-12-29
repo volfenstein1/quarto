@@ -3,7 +3,6 @@ project:
   resources: 
     - Wolfgang Schmaltz - CV.pdf
     - mathematics.tex
-    - a-four-edge-reduction-of-the-weinstein-conjecture-for-strongly-fillable-contact-five-manifolds.pdf
     # - WOLFGANG_TRAINING.tex
 
 website:
@@ -15,8 +14,6 @@ website:
         file: index.qmd
       - text: Research Mathematics
         file: mathematics.qmd
-      - text: Weinstein Conjecture
-        file: four-edges-and-the-least-reeb-period.qmd
       # - text: The Linear Programming of Scale Retracts
       #   file: scale_retracts.qmd
       # - text: Limitations of AI
